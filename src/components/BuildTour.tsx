@@ -31,20 +31,21 @@ type RoleId = keyof typeof ROLES;
 type Step = { id: string; title: string; roles: RoleId[]; max?: number };
 
 const PLAN: Step[] = [
-  { id: 'home', title: 'Hero', roles: ['orchestrator', 'designer', 'builder', 'motion', 'copywriter', 'tester', 'perf'] },
-  { id: 'about', title: 'About', roles: ['researcher', 'copywriter', 'builder', 'designer', 'reviewer', 'orchestrator'] },
-  { id: 'capabilities', title: 'What I do', roles: ['builder', 'designer', 'copywriter', 'orchestrator', 'evaluator', 'reviewer', 'motion'], max: 10 },
-  { id: 'approach', title: 'How I work', roles: ['copywriter', 'builder', 'designer', 'reviewer', 'researcher', 'motion'] },
-  { id: 'experience', title: 'Experience', roles: ['builder', 'motion', 'orchestrator', 'copywriter', 'reviewer', 'designer', 'perf'], max: 8 },
-  { id: 'work', title: 'Projects', roles: ['builder', 'datavis', 'designer', 'motion', 'reviewer', 'tester', 'evaluator', 'researcher'], max: 10 },
-  { id: 'lab', title: 'Lab', roles: ['evaluator', 'datavis', 'builder', 'tester', 'security', 'orchestrator', 'designer'], max: 10 },
-  { id: 'research', title: 'Research', roles: ['builder', 'researcher', 'copywriter', 'reviewer', 'perf'] },
-  { id: 'skills', title: 'Skills', roles: ['designer', 'builder', 'copywriter', 'reviewer', 'tester', 'perf'], max: 10 },
-  { id: 'contact', title: 'Contact', roles: ['builder', 'security', 'reviewer', 'tester', 'orchestrator', 'designer', 'perf'], max: 10 },
+  { id: 'home', title: 'Hero', roles: ['orchestrator', 'designer', 'builder', 'motion', 'copywriter', 'tester', 'perf', 'datavis'] },
+  { id: 'about', title: 'About', roles: ['researcher', 'copywriter', 'builder', 'designer', 'reviewer', 'orchestrator', 'motion'] },
+  { id: 'career', title: 'Career in numbers', roles: ['datavis', 'copywriter', 'evaluator', 'builder', 'designer', 'reviewer', 'tester', 'motion'] },
+  { id: 'capabilities', title: 'What I do', roles: ['builder', 'designer', 'copywriter', 'orchestrator', 'evaluator', 'reviewer', 'motion', 'researcher', 'perf'] },
+  { id: 'approach', title: 'How I work', roles: ['copywriter', 'builder', 'designer', 'reviewer', 'researcher', 'motion', 'orchestrator'] },
+  { id: 'experience', title: 'Experience', roles: ['builder', 'motion', 'orchestrator', 'copywriter', 'reviewer', 'designer', 'perf', 'researcher', 'tester'] },
+  { id: 'work', title: 'Projects', roles: ['builder', 'datavis', 'designer', 'motion', 'reviewer', 'tester', 'evaluator', 'researcher', 'copywriter', 'perf', 'orchestrator', 'security'] },
+  { id: 'lab', title: 'Lab', roles: ['evaluator', 'datavis', 'builder', 'tester', 'security', 'orchestrator', 'designer', 'perf', 'researcher'] },
+  { id: 'research', title: 'Research', roles: ['builder', 'researcher', 'copywriter', 'reviewer', 'perf', 'designer'] },
+  { id: 'skills', title: 'Skills', roles: ['designer', 'builder', 'copywriter', 'reviewer', 'tester', 'perf', 'datavis', 'researcher', 'motion'] },
+  { id: 'contact', title: 'Contact', roles: ['builder', 'security', 'reviewer', 'tester', 'orchestrator', 'designer', 'perf', 'copywriter'] },
 ];
 
 const CANDIDATES =
-  'h1, h2, h3, article, label, p, dl > div, li, a.btn, a[href^="mailto"], #exp-panel, [role="tablist"], figure, [data-lab-card]';
+  'h1, h2, h3, article, label, p, dl > div, li, a.btn, button.btn, a[href^="mailto"], #exp-panel, [role="tablist"], figure, [data-lab-card], form, table, time';
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -74,7 +75,7 @@ function collectGroups(desktop: boolean): Map<string, HTMLElement[][]> {
     if (panels.length) {
       map.set(step.id, panels.map((p) => pick(p, 3)));
     } else {
-      const els = pick(section, step.max ?? 7, step.id === 'work');
+      const els = pick(section, step.max ?? 60, step.id === 'work');
       map.set(step.id, [els]);
     }
   }
@@ -114,6 +115,7 @@ export default function BuildTour() {
   const cancelled = useRef(false);
   const paused = useRef(false);
   const speed = useRef(1);
+  const tempo = useRef(1);
   const marked = useRef<HTMLElement[]>([]);
   const logId = useRef(0);
   const calls = useRef(0);
@@ -167,7 +169,7 @@ export default function BuildTour() {
     const dx = x - x0;
     const dy = y - y0;
     const dist = Math.hypot(dx, dy) || 1;
-    const dur = Math.min(1000, 300 + 170 * Math.log2(1 + dist / 60));
+    const dur = Math.min(1000, 300 + 170 * Math.log2(1 + dist / 60)) * tempo.current;
     const bend = (Math.random() < 0.5 ? -1 : 1) * Math.min(90, dist * 0.22);
     const cx = (x0 + x) / 2 + (-dy / dist) * bend;
     const cy = (y0 + y) / 2 + (dx / dist) * bend;
@@ -198,7 +200,7 @@ export default function BuildTour() {
       const r = el.getBoundingClientRect();
       const chars = (el.textContent || '').trim().length;
       const tall = r.height > 90;
-      const dur = clamp(320 + chars * 5, 380, 1500);
+      const dur = clamp(320 + chars * 5, 380, 1500) * tempo.current;
       el.setAttribute('data-build', 'writing');
       const pen = document.createElement('div');
       pen.className = 'tour-pen';
@@ -316,6 +318,7 @@ export default function BuildTour() {
             const pin = section.querySelector<HTMLElement>('.sticky')?.parentElement ?? section;
             await scrollTo(pin.getBoundingClientRect().top + window.scrollY + g * window.innerHeight, 700);
           }
+          tempo.current = els.length > 40 ? 0.45 : els.length > 24 ? 0.65 : 1;
           const band = { top: 84, bottom: window.innerHeight - (desktop ? 100 : 150) };
           let idx = 0;
           let w = 0;
@@ -379,6 +382,9 @@ export default function BuildTour() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const onReplay = () => { if (!reduced) start(); };
     window.addEventListener('tour:replay', onReplay);
+    const stopForWindow = () => { if (running.current) finish(); };
+    window.addEventListener('copilot:open', stopForWindow);
+    window.addEventListener('recruiter:open', stopForWindow);
 
     let timer: number | undefined;
 
@@ -403,6 +409,8 @@ export default function BuildTour() {
     window.addEventListener('keydown', interrupt);
     return () => {
       window.removeEventListener('tour:replay', onReplay);
+      window.removeEventListener('copilot:open', stopForWindow);
+      window.removeEventListener('recruiter:open', stopForWindow);
       window.removeEventListener('wheel', interrupt);
       window.removeEventListener('touchstart', interrupt);
       window.removeEventListener('keydown', interrupt);

@@ -14,7 +14,7 @@ function Panel({ r, i, split }: { r: Role; i: number; split: boolean }) {
   const half = Math.ceil(r.bullets.length / 2);
   const cols = split ? [r.bullets.slice(0, half), r.bullets.slice(half)] : [r.bullets];
   return (
-    <div data-panel={i} className="relative flex h-full w-full flex-col justify-center overflow-hidden px-[6vw] pb-24 pt-20">
+    <div data-panel={i} className="relative flex h-full w-full flex-col justify-start overflow-hidden px-[6vw] pb-24 pt-[max(5.5rem,11vh)]">
       <span
         aria-hidden
         className="pointer-events-none absolute -bottom-[6vw] right-[2vw] select-none font-display text-[26vw] font-extrabold leading-none text-paper opacity-[0.05]"

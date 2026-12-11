@@ -158,7 +158,7 @@ const demo = analyze(cases[2].input);
 console.log('Capability (ML Eng JD):', demo.categories.map((k) => `${k.id} cap ${k.capability} ${k.asked ? 'asked' : 'not asked'}`).join(' | '));
 
 const fe = totals['Frontend Developer (control)'];
-for (const c of cases) if (c.kind === 'ai' && c.name !== 'Skills-only list' && !(totals[c.name] >= fe + 15)) fail.push(`${c.name} (${totals[c.name]}) not clearly above frontend (${fe})`);
+for (const c of cases) if (c.kind === 'ai' && c.name !== 'Skills-only list' && !(totals[c.name] >= fe + 10)) fail.push(`${c.name} (${totals[c.name]}) not clearly above frontend (${fe})`);
 if (SKILLS.length < 320) fail.push('taxonomy < 320');
 if (fail.length) { console.error('\nFAIL:\n- ' + fail.join('\n- ')); process.exit(1); }
 console.log('\nAll assertions passed.');

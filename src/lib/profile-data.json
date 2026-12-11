@@ -1,0 +1,926 @@
+{
+ "generatedAt": "2026-12-11T06:03:05.716Z",
+ "github": {
+  "status": "ok",
+  "user": "YashJoshi2109",
+  "ownedCount": 37,
+  "forkCount": 16,
+  "languageTotals": {
+   "Jupyter Notebook": 13638162,
+   "Python": 13131945,
+   "TypeScript": 9632574,
+   "CSS": 5086792,
+   "HTML": 4610252,
+   "JavaScript": 1540959,
+   "PHP": 1126081,
+   "SCSS": 408716,
+   "GDScript": 36957,
+   "Java": 36010,
+   "Shell": 25091,
+   "Dockerfile": 14966,
+   "Makefile": 9081,
+   "Dart": 7932,
+   "Batchfile": 6479,
+   "Less": 5937,
+   "Hack": 5258,
+   "Solidity": 5032,
+   "Mako": 635,
+   "Swift": 404,
+   "Ruby": 161,
+   "Procfile": 64,
+   "Objective-C": 38
+  },
+  "repos": [
+   {
+    "name": "Aerorehab",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "HTML",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2024-07-19T06:46:44Z",
+    "url": "https://github.com/YashJoshi2109/Aerorehab",
+    "languages": {
+     "HTML": 529172,
+     "CSS": 117168,
+     "JavaScript": 105758,
+     "SCSS": 37027,
+     "Less": 5937,
+     "PHP": 1747,
+     "Ruby": 161
+    },
+    "readme": null
+   },
+   {
+    "name": "AI_ChatBot_Python",
+    "fork": true,
+    "description": "AI ChatBot using Python Tensorflow and Natural Language Processing (NLP) along side TFLearn",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2021-07-12T15:07:50Z",
+    "url": "https://github.com/YashJoshi2109/AI_ChatBot_Python",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "An-Eye-for-Sightness",
+    "fork": false,
+    "description": "Our project “An Eye for Sightless” has been designed for helping virtually impaired person, the idea behind this project is to completely based on computer vision which help user to identify known person around him and easily able to speak through the help of headphone and also provide audio output through speakers to grab known person attention. . The designed project is extremely simple and user friendly. It provides various functionalities that may be beneficial to the user. We shall be obliged to get response about the further improvements and suggestions expected by the user and also about any technical problems faced by them. ",
+    "homepage": null,
+    "language": "Jupyter Notebook",
+    "topics": [],
+    "stars": 1,
+    "pushedAt": "2026-11-25T02:30:22Z",
+    "url": "https://github.com/YashJoshi2109/An-Eye-for-Sightness",
+    "languages": {
+     "Jupyter Notebook": 113847,
+     "Python": 104554,
+     "Makefile": 9081,
+     "Batchfile": 6479,
+     "Dockerfile": 1352
+    },
+    "readme": "An-Eye-for-Sightness Our project “An Eye for Sightless” has been designed for helping virtually impaired person, the idea behind this project is to completely based on computer vision which help user to identify known person around him and easily able to speak through the help of headphone and also provide audio output through speakers to grab known person attention. . The designed project is extremely simple and user friendly. It provides various functionalities that may be beneficial to the user. We shall be obliged to get response about the further improvements and suggestions expected by the user and also about any technical problems faced by them. EYE FOR BLIND system is proposed for any kind of visual impaired persons: blind, partially sighted, and people with progressive loss of vision. This system can help the visually impaired individuals to travel through familiar or unfamiliar corridor by using the Kinect sensor that mounted on the head or holding into hand. This chapter consists of four parts. The four parts can be divided into problem statements, project introduction, previous related work, and conclusion INTRODUCTION THE EYE FOR A BLIND aims towards development in the field of AI (Artificial Intelligence).Our main and sole purpose to develop this project to help the visually challenged people. This project is based on raspberry pi 3 model b+, python programming language for raspberry pi. To detect the face of known person to user we will be using camera module, Our project focuses on safety to detect and recognize the known person using Raspberry Pi3 B+ enabled with camera module, ArduCam module, or any suitable portable power supply to the Pi and earphones. It also requires internet connections to operate. We have also planned to provide basic day to day features to help the blind people using voice input through earphone’s mic and output through earphones or any compatible headphones with mic. This system had to be made as light-weight as possible because it is to be used on a daily basis. Objective: The Project aim or objectives that will be achieved after completion of project i.e. To study about various devices and software such as Raspberry Pi, Raspberry Pi camera module, Speakers, External USB Sound Card, Earphone with mic, and Open CV 3.0. The specific objectives of the study were: I. To provide safety for visually impaired people by providing authentication and letting they know who is around them by the use of speakers and earphones"
+   },
+   {
+    "name": "Application-Logs-ETL-Pipeline",
+    "fork": false,
+    "description": "You will build a pipeline that reads structured and semi‑structured log data, cleans and normalizes timestamps, computes metrics per service, and develops a simple model to predict whether a service is at risk of latency degradation. The final outputs include transformed datasets, metric files, and a predictive model with performance reports.",
+    "homepage": null,
+    "language": "Jupyter Notebook",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2025-11-13T10:28:48Z",
+    "url": "https://github.com/YashJoshi2109/Application-Logs-ETL-Pipeline",
+    "languages": {
+     "Jupyter Notebook": 1198827
+    },
+    "readme": "Application-Logs-ETL-Pipeline You will build a pipeline that reads structured and semi‑structured log data, cleans and normalizes timestamps, computes metrics per service, and develops a simple model to predict whether a service is at risk of latency degradation. The final outputs include transformed datasets, metric files, and a predictive model with performance reports."
+   },
+   {
+    "name": "Azure-OpenAI-Python-Developer-Guide",
+    "fork": true,
+    "description": "Azure Cosmos DB + Azure OpenAI Python Developer Guide",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:29:46Z",
+    "url": "https://github.com/YashJoshi2109/Azure-OpenAI-Python-Developer-Guide",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "banned-license-plates",
+    "fork": true,
+    "description": "Using R and Keras to generate banned license plates",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2022-10-09T04:59:08Z",
+    "url": "https://github.com/YashJoshi2109/banned-license-plates",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "BlockPort-Global",
+    "fork": false,
+    "description": null,
+    "homepage": "https://block-port-global.vercel.app",
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-12-04T09:13:04Z",
+    "url": "https://github.com/YashJoshi2109/BlockPort-Global",
+    "languages": {
+     "JavaScript": 173857,
+     "Python": 49187,
+     "CSS": 478,
+     "HTML": 359,
+     "Dockerfile": 206
+    },
+    "readme": "BlockPort Global A smart contract escrow platform for secure and transparent transactions. Project Structure BlockPort-Global/ ├── backend/ FastAPI backend ├── frontend/ React frontend ├── docker-compose.yml └── README.md hi Prerequisites - Docker and Docker Compose - Node.js (for local frontend development) - Python 3.11+ (for local backend development) Quick Start 1. Clone the repository: bash git clone cd BlockPort-Global 2. Start the development environment: bash docker-compose up --build 3. Access the applications: - Frontend: - Backend API: - API Documentation: Development Backend Development bash cd backend python -m venv venv source venv/bin/activate On Windows: venv\\Scripts\\activate pip install -r requirements.txt uvicorn app.main:app --reload Frontend Development bash cd frontend npm install npm run dev License This project is licensed under the MIT License - see the LICENSE file for details."
+   },
+   {
+    "name": "Cancer_Cell_Classification",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "Python",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2022-10-03T15:05:27Z",
+    "url": "https://github.com/YashJoshi2109/Cancer_Cell_Classification",
+    "languages": {
+     "Python": 8247
+    },
+    "readme": "Cancer Cell Classification Part 1 Breast Cancer classification using naive bayes and KNeighbors Classifier"
+   },
+   {
+    "name": "Chatbot-",
+    "fork": false,
+    "description": "Implemented using ",
+    "homepage": null,
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2022-04-30T10:30:07Z",
+    "url": "https://github.com/YashJoshi2109/Chatbot-",
+    "languages": {
+     "JavaScript": 26500,
+     "CSS": 15657,
+     "HTML": 3057
+    },
+    "readme": "Chatbot- Implemented chatbox using Saas and Javascript"
+   },
+   {
+    "name": "CI-CD-dashboard",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "Jupyter Notebook",
+    "topics": [],
+    "stars": 1,
+    "pushedAt": "2026-11-25T02:37:10Z",
+    "url": "https://github.com/YashJoshi2109/CI-CD-dashboard",
+    "languages": {
+     "Jupyter Notebook": 819953,
+     "Python": 37155,
+     "TypeScript": 33168,
+     "HTML": 1721,
+     "CSS": 930
+    },
+    "readme": "�� \u0000 \u0000C\u0000I\u0000/\u0000C\u0000D\u0000 \u0000D\u0000a\u0000s\u0000h\u0000b\u0000o\u0000a\u0000r\u0000d\u0000 \u0000 \u0000 \u0000 \u0000A\u0000 \u0000m\u0000o\u0000d\u0000e\u0000r\u0000n\u0000 \u0000d\u0000a\u0000s\u0000h\u0000b\u0000o\u0000a\u0000r\u0000d\u0000 \u0000f\u0000o\u0000r\u0000 \u0000m\u0000o\u0000n\u0000i\u0000t\u0000o\u0000r\u0000i\u0000n\u0000g\u0000 \u0000a\u0000n\u0000d\u0000 \u0000m\u0000a\u0000n\u0000a\u0000g\u0000i\u0000n\u0000g\u0000 \u0000C\u0000I\u0000/\u0000C\u0000D\u0000 \u0000p\u0000i\u0000p\u0000e\u0000l\u0000i\u0000n\u0000e\u0000s\u0000 \u0000a\u0000c\u0000r\u0000o\u0000s\u0000s\u0000 \u0000m\u0000u\u0000l\u0000t\u0000i\u0000p\u0000l\u0000e\u0000 \u0000p\u0000l\u0000a\u0000t\u0000f\u0000o\u0000r\u0000m\u0000s\u0000 \u0000(\u0000J\u0000e\u0000n\u0000k\u0000i\u0000n\u0000s\u0000,\u0000 \u0000G\u0000i\u0000t\u0000H\u0000u\u0000b\u0000 \u0000A\u0000c\u0000t\u0000i\u0000o\u0000n\u0000s\u0000)\u0000.\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000F\u0000e\u0000a\u0000t\u0000u\u0000r\u0000e\u0000s\u0000 \u0000 \u0000 \u0000 \u0000-\u0000 \u0000R\u0000e\u0000a\u0000l\u0000-\u0000t\u0000i\u0000m\u0000e\u0000 \u0000p\u0000i\u0000p\u0000e\u0000l\u0000i\u0000n\u0000e\u0000 \u0000s\u0000t\u0000a\u0000t\u0000u\u0000s\u0000 \u0000m\u0000o\u0000n\u0000i\u0000t\u0000o\u0000r\u0000i\u0000n\u0000g\u0000 \u0000 \u0000-\u0000 \u0000B\u0000u\u0000i\u0000l\u0000d\u0000 \u0000l\u0000o\u0000g\u0000s\u0000 \u0000v\u0000i\u0000s\u0000u\u0000a\u0000l\u0000i\u0000z\u0000a\u0000t\u0000i\u0000o\u0000n\u0000 \u0000 \u0000-\u0000 \u0000R\u0000o\u0000l\u0000l\u0000b\u0000a\u0000c\u0000k\u0000 \u0000t\u0000r\u0000i\u0000g\u0000g\u0000e\u0000r\u0000 \u0000f\u0000u\u0000n\u0000c\u0000t\u0000i\u0000o\u0000n\u0000a\u0000l\u0000i\u0000t\u0000y\u0000 \u0000 \u0000-\u0000 \u0000D\u0000e\u0000p\u0000l\u0000o\u0000y\u0000m\u0000e\u0000n\u0000t\u0000 \u0000h\u0000i\u0000s\u0000t\u0000o\u0000r\u0000y\u0000 \u0000t\u0000r\u0000a\u0000c\u0000k\u0000i\u0000n\u0000g\u0000 \u0000 \u0000-\u0000 \u0000E\u0000r\u0000r\u0000o\u0000r\u0000 \u0000t\u0000r\u0000a\u0000c\u0000k\u0000i\u0000n\u0000g\u0000 \u0000a\u0000n\u0000d\u0000 \u0000a\u0000l\u0000e\u0000r\u0000t\u0000s\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000T\u0000e\u0000c\u0000h\u0000 \u0000S\u0000t\u0000a\u0000c\u0000k\u0000 \u0000 \u0000 \u0000 \u0000-\u0000 \u0000 \u0000 \u0000F\u0000r\u0000o\u0000n\u0000t\u0000e\u0000n\u0000d\u0000 \u0000 \u0000:\u0000 \u0000R\u0000e\u0000a\u0000c\u0000t\u0000.\u0000j\u0000s\u0000 \u0000w\u0000i\u0000t\u0000h\u0000 \u0000T\u0000y\u0000p\u0000e\u0000S\u0000c\u0000r\u0000i\u0000p\u0000t\u0000 \u0000 \u0000-\u0000 \u0000 \u0000 \u0000B\u0000a\u0000c\u0000k\u0000e\u0000n\u0000d\u0000 \u0000 \u0000:\u0000 \u0000F\u0000a\u0000s\u0000t\u0000A\u0000P\u0000I\u0000 \u0000(\u0000P\u0000y\u0000t\u0000h\u0000o\u0000n\u0000)\u0000 \u0000 \u0000-\u0000 \u0000 \u0000 \u0000D\u0000a\u0000t\u0000a\u0000b\u0000a\u0000s\u0000e\u0000 \u0000 \u0000:\u0000 \u0000P\u0000o\u0000s\u0000t\u0000g\u0000r\u0000e\u0000S\u0000Q\u0000L\u0000 \u0000 \u0000-\u0000 \u0000 \u0000 \u0000D\u0000e\u0000v\u0000O\u0000p\u0000s\u0000 \u0000 \u0000:\u0000 \u0000J\u0000e\u0000n\u0000k\u0000i\u0000n\u0000s\u0000,\u0000 \u0000D\u0000o\u0000c\u0000k\u0000e\u0000r\u0000,\u0000 \u0000G\u0000i\u0000t\u0000H\u0000u\u0000b\u0000 \u0000A\u0000c\u0000t\u0000i\u0000o\u0000n\u0000s\u0000,\u0000 \u0000A\u0000W\u0000S\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000P\u0000r\u0000o\u0000j\u0000e\u0000c\u0000t\u0000 \u0000S\u0000t\u0000r\u0000u\u0000c\u0000t\u0000u\u0000r\u0000e\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000C\u0000I\u0000-\u0000C\u0000D\u0000-\u0000d\u0000a\u0000s\u0000h\u0000b\u0000o\u0000a\u0000r\u0000d\u0000/\u0000 \u0000 \u0000\u001c%\u0000%\u0000% \u0000f\u0000r\u0000o\u0000n\u0000t\u0000e\u0000n\u0000d\u0000/\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000R\u0000e\u0000a\u0000c\u0000t\u0000 \u0000f\u0000r\u0000o\u0000n\u0000t\u0000e\u0000n\u0000d\u0000 \u0000a\u0000p\u0000p\u0000l\u0000i\u0000c\u0000a\u0000t\u0000i\u0000o\u0000n\u0000 \u0000 \u0000\u001c%\u0000%\u0000% \u0000b\u0000a\u0000c\u0000k\u0000e\u0000n\u0000d\u0000/\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000F\u0000a\u0000s\u0000t\u0000A\u0000P\u0000I\u0000 \u0000b\u0000a\u0000c\u0000k\u0000e\u0000n\u0000d\u0000 \u0000a\u0000p\u0000p\u0000l\u0000i\u0000c\u0000a\u0000t\u0000i\u0000o\u0000n\u0000 \u0000 \u0000\u001c%\u0000%\u0000% \u0000d\u0000o\u0000c\u0000k\u0000e\u0000r\u0000/\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000D\u0000o\u0000c\u0000k\u0000e\u0000r\u0000 \u0000c\u0000o\u0000n\u0000f\u0000i\u0000g\u0000u\u0000r\u0000a\u0000t\u0000i\u0000o\u0000n\u0000 \u0000f\u0000i\u0000l\u0000e\u0000s\u0000 \u0000 \u0000\u0014%\u0000%\u0000% \u0000d\u0000o\u0000c\u0000s\u0000/\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000P\u0000r\u0000o\u0000j\u0000e\u0000c\u0000t\u0000 \u0000d\u0000o\u0000c\u0000u\u0000m\u0000e\u0000n\u0000t\u0000a\u0000t\u0000i\u0000o\u0000n\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000G\u0000e\u0000t\u0000t\u0000i\u0000n\u0000g\u0000 \u0000S\u0000t\u0000a\u0000r\u0000t\u0000e\u0000d\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000P\u0000r\u0000e\u0000r\u0000e\u0000q\u0000u\u0000i\u0000s\u0000i\u0000t\u0000e\u0000s\u0000 \u0000 \u0000 \u0000 \u0000-\u0000 \u0000N\u0000o\u0000d\u0000e\u0000.\u0000j\u0000s\u0000 \u0000(\u0000v\u00001\u00006\u0000+\u0000)\u0000 \u0000 \u0000-\u0000 \u0000P\u0000y\u0000t\u0000h\u0000o\u0000n\u0000 \u0000(\u0000v\u00003\u0000.\u00009\u0000+\u0000)\u0000 \u0000 \u0000-\u0000 \u0000D\u0000o\u0000c\u0000k\u0000e\u0000r\u0000 \u0000 \u0000-\u0000 \u0000P\u0000o\u0000s\u0000t\u0000g\u0000r\u0000e\u0000S\u0000Q\u0000L\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000I\u0000n\u0000s\u0000t\u0000a\u0000l\u0000l\u0000a\u0000t\u0000i\u0000o\u0000n\u0000 \u0000 \u0000 \u0000 \u00001\u0000.\u0000 \u0000C\u0000l\u0000o\u0000n\u0000e\u0000 \u0000t\u0000h\u0000e\u0000 \u0000r\u0000e\u0000p\u0000o\u0000s\u0000i\u0000t\u0000o\u0000r\u0000y\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000b\u0000a\u0000s\u0000h\u0000 \u0000 \u0000 \u0000 \u0000 \u0000g\u0000i\u0000t\u0000 \u0000c\u0000l\u0000o\u0000n\u0000e\u0000 \u0000h\u0000t\u0000t\u0000p\u0000s\u0000:\u0000/\u0000/\u0000g\u0000i\u0000t\u0000h\u0000u\u0000b\u0000.\u0000c\u0000o\u0000m\u0000/\u0000y\u0000o\u0000u\u0000r\u0000u\u0000s\u0000e\u0000r\u0000n\u0000a\u0000m\u0000e\u0000/\u0000C\u0000I\u0000-\u0000C\u0000D\u0000-\u0000d\u0000a\u0000s\u0000h\u0000b\u0000o\u0000a\u0000r\u0000d\u0000.\u0000g\u0000i\u0000t\u0000 \u0000 \u0000 \u0000 \u0000 \u0000c\u0000d\u0000 \u0000C\u0000I\u0000-\u0000C\u0000D\u0000-\u0000d\u0000a\u0000s\u0000h\u0000b\u0000o\u0000a\u0000r\u0000d\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u00002\u0000.\u0000 \u0000S\u0000e\u0000t\u0000 \u0000u\u0000p\u0000 \u0000t\u0000h\u0000e\u0000 \u0000f\u0000r\u0000o\u0000n\u0000t\u0000e\u0000n\u0000d\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000b\u0000a\u0000s\u0000h\u0000 \u0000 \u0000 \u0000 \u0000 \u0000c\u0000d\u0000 \u0000f\u0000r\u0000o\u0000n\u0000t\u0000e\u0000n\u0000d\u0000 \u0000 \u0000 \u0000 \u0000 \u0000n\u0000p\u0000m\u0000 \u0000i\u0000n\u0000s\u0000t\u0000a\u0000l\u0000l\u0000 \u0000 \u0000 \u0000 \u0000 \u0000n\u0000p\u0000m\u0000 \u0000s\u0000t\u0000a\u0000r\u0000t\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u00003\u0000.\u0000 \u0000S\u0000e\u0000t\u0000 \u0000u\u0000p\u0000 \u0000t\u0000h\u0000e\u0000 \u0000b\u0000a\u0000c\u0000k\u0000e\u0000n\u0000d\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000b\u0000a\u0000s\u0000h\u0000 \u0000 \u0000 \u0000 \u0000 \u0000c\u0000d\u0000 \u0000b\u0000a\u0000c\u0000k\u0000e\u0000n\u0000d\u0000 \u0000 \u0000 \u0000 \u0000 \u0000p\u0000y\u0000t\u0000h\u0000o\u0000n\u0000 \u0000-\u0000m\u0000 \u0000v\u0000e\u0000n\u0000v\u0000 \u0000v\u0000e\u0000n\u0000v\u0000 \u0000 \u0000 \u0000 \u0000 \u0000s\u0000o\u0000u\u0000r\u0000c\u0000e\u0000 \u0000v\u0000e\u0000n\u0000v\u0000/\u0000b\u0000i\u0000n\u0000/\u0000a\u0000c\u0000t\u0000i\u0000v\u0000a\u0000t\u0000e\u0000 \u0000 \u0000 \u0000 \u0000O\u0000n\u0000 \u0000W\u0000i\u0000n\u0000d\u0000o\u0000w\u0000s\u0000:\u0000 \u0000v\u0000e\u0000n\u0000v\u0000\\\u0000S\u0000c\u0000r\u0000i\u0000p\u0000t\u0000"
+   },
+   {
+    "name": "congenial-train",
+    "fork": false,
+    "description": "CI/CD Pipeline",
+    "homepage": "https://congenial-train.vercel.app",
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:38:47Z",
+    "url": "https://github.com/YashJoshi2109/congenial-train",
+    "languages": {
+     "JavaScript": 36456,
+     "HTML": 9354,
+     "Dockerfile": 642,
+     "CSS": 606
+    },
+    "readme": "musician-app NodeJS / React sample app for AWS CI/CD pipeline tutorial"
+   },
+   {
+    "name": "dappcord",
+    "fork": true,
+    "description": null,
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:42:26Z",
+    "url": "https://github.com/YashJoshi2109/dappcord",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "Dark-Mode-Toggle",
+    "fork": true,
+    "description": "React: Dark Mode Toggle",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:39:51Z",
+    "url": "https://github.com/YashJoshi2109/Dark-Mode-Toggle",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "Dathathon_KSAT-Quest_Regression-Runoff",
+    "fork": false,
+    "description": "KSAT Quest predicts soil's saturated hydraulic conductivity using UKSAT data via preprocessing, feature selection, and modeling, evaluated with RMSLE/R² to aid sustainable hydrological modeling.",
+    "homepage": null,
+    "language": "Jupyter Notebook",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2025-04-13T15:48:50Z",
+    "url": "https://github.com/YashJoshi2109/Dathathon_KSAT-Quest_Regression-Runoff",
+    "languages": {
+     "Jupyter Notebook": 1580835
+    },
+    "readme": "Dathathon KSAT-Quest Regression-Runoff KSAT Quest predicts soil's saturated hydraulic conductivity using UKSAT data via preprocessing, feature selection, and modeling, evaluated with RMSLE/R² to aid sustainable hydrological modeling."
+   },
+   {
+    "name": "E-commerce-Footwear-Website-using-PHP",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "PHP",
+    "topics": [],
+    "stars": 1,
+    "pushedAt": "2021-06-25T05:40:44Z",
+    "url": "https://github.com/YashJoshi2109/E-commerce-Footwear-Website-using-PHP",
+    "languages": {
+     "PHP": 103152,
+     "SCSS": 90643,
+     "JavaScript": 30918,
+     "HTML": 19465,
+     "Hack": 5258
+    },
+    "readme": "E-commerce-Footwear-Website-using-PHP"
+   },
+   {
+    "name": "Early_Sepsis_Prediction",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "Jupyter Notebook",
+    "topics": [],
+    "stars": 1,
+    "pushedAt": "2026-10-21T14:36:55Z",
+    "url": "https://github.com/YashJoshi2109/Early_Sepsis_Prediction",
+    "languages": {
+     "Jupyter Notebook": 2321010,
+     "Python": 18581
+    },
+    "readme": "Early Sepsis Prediction Live App: Installation To install all required dependencies, run: bash pip install -r requirements.txt Or if you're using pip3: bash pip3 install -r requirements.txt Dependencies The project requires the following Python packages: - pandas - numpy - matplotlib - seaborn - scikit-learn - xgboost - scipy - jupyter All dependencies are listed in requirements.txt . Note This notebook was originally designed for Google Colab. If running locally: - Replace Google Colab Drive mount code with local file paths - Ensure your dataset is accessible at the specified path"
+   },
+   {
+    "name": "Edukrishnaa_prod",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "CSS",
+    "topics": [],
+    "stars": 1,
+    "pushedAt": "2026-11-25T02:37:25Z",
+    "url": "https://github.com/YashJoshi2109/Edukrishnaa_prod",
+    "languages": {
+     "CSS": 1532178,
+     "HTML": 1258029,
+     "Python": 87223,
+     "JavaScript": 50462,
+     "SCSS": 13079,
+     "TypeScript": 572,
+     "Procfile": 32
+    },
+    "readme": "Edukrishnaa Career Guidance System this project is built for SIH-2022. This web application is built for students of three categories i.e. 10th students, 12th students, and UG students. This project consists of an MCQs-type quiz, which includes the questionnaires for psychometric tests and aptitude/technical tests, and at the backend, we have a Multiclass classification algorithm that helps in recommending career options. The recommended results include personality type, job roles and roadmap, job domains, government schemes, and higher study options. It also built the profile for the login student based on the details they have entered and the results received from the tests. Tech Stacks & Tools Used Tech Stacks: Python Javascript HTML,CSS FLASK framework SQLAlchemy Tools: VS code Google Colab DB Browser Cloud Services Railway ElephantSQL"
+   },
+   {
+    "name": "FinQuant",
+    "fork": true,
+    "description": "A program for financial portfolio management, analysis and optimisation.",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2023-11-04T08:38:31Z",
+    "url": "https://github.com/YashJoshi2109/FinQuant",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "flashdreams",
+    "fork": true,
+    "description": "high-performance inference and serving library for interactive autoregressive video and world models",
+    "homepage": "https://nvidia.github.io/flashdreams/",
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:39:27Z",
+    "url": "https://github.com/YashJoshi2109/flashdreams",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "Flutter",
+    "fork": false,
+    "description": "Library Management System",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2022-04-20T18:23:16Z",
+    "url": "https://github.com/YashJoshi2109/Flutter",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "Graduate-Admission-Prediction",
+    "fork": true,
+    "description": "Machine Learning Models from Scratch for Beginners ",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2019-07-30T17:35:19Z",
+    "url": "https://github.com/YashJoshi2109/Graduate-Admission-Prediction",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "HACKUTA",
+    "fork": false,
+    "description": "Production phrase v_2.0",
+    "homepage": null,
+    "language": "CSS",
+    "topics": [],
+    "stars": 1,
+    "pushedAt": "2026-11-25T02:34:38Z",
+    "url": "https://github.com/YashJoshi2109/HACKUTA",
+    "languages": {
+     "CSS": 273748,
+     "HTML": 32002,
+     "SCSS": 23409,
+     "JavaScript": 22898,
+     "Solidity": 5032
+    },
+    "readme": "E-Voting-dApp It is a completely decentralized e-voting system using ethereum blockchain. Open project file in terminal and run the following commands: Make sure your ethereum cli like ganache is open 3) truffle migrate --reset 4) npm run dev TY!"
+   },
+   {
+    "name": "Heroku_Test",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "CSS",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:31:21Z",
+    "url": "https://github.com/YashJoshi2109/Heroku_Test",
+    "languages": {
+     "CSS": 1315951,
+     "HTML": 924755,
+     "JavaScript": 49236,
+     "Python": 47415,
+     "SCSS": 6875
+    },
+    "readme": null
+   },
+   {
+    "name": "Inventory",
+    "fork": false,
+    "description": "Resesrch work",
+    "homepage": "https://inventory-brown-beta.vercel.app",
+    "language": "TypeScript",
+    "topics": [],
+    "stars": 2,
+    "pushedAt": "2026-12-07T06:02:45Z",
+    "url": "https://github.com/YashJoshi2109/Inventory",
+    "languages": {
+     "TypeScript": 2483655,
+     "Python": 1454080,
+     "JavaScript": 226761,
+     "CSS": 39088,
+     "HTML": 17543,
+     "Shell": 6363,
+     "Dockerfile": 1149,
+     "Mako": 635
+    },
+    "readme": "SEAR Lab Inventory Inventory tracking for the SEAR / RAID Lab at UTA. One scan workflow runs in three places: a desktop program on lab computers, an installable phone app, and the cloud web app. The desktop program and the phone app work with no network. Every device appends its own rows to an append-only ledger and computes \"where is everything\" from all the rows it has. Devices converge through a shared OneDrive folder and a cloud relay. The design follows Dr. Erick C. Jones Jr.'s Lab Self-Hosting Manual: CSV ledgers are the record, status is derived, and no data is shown that was not measured. Link --- --- Web app Downloads (desktop and phone) Phone app (installable PWA) Current desktop release v1.0.0 Contents 1. Quick start 2. System architecture 3. High-level design 4. Workflows 5. Data model 6. Repository, stack, configuration, CI/CD 7. Testing and quality gates 8. Operations runbook 9. Acceptance status, known limitations, roadmap 10. Contributing, licence, ownership --- 1. Quick start Lab user Pick one. The download page shows the same steps and puts your device first. Use Best for Where your records live Scanning --- --- --- --- Desktop program A lab computer or scan station CSV files on the computer, readable in Excel USB barcode scanners Phone app Scanning on the move On the phone, copied to the cloud when you connect it The phone's camera Web app Reviewing and managing inventory The lab's cloud database Camera in the browser Windows (Windows 10 or 11, 64-bit, no administrator rights needed) 1. Download InventoryLedger-win-x64.zip from /download . 2. Unzip it anywhere you can save files, such as Documents or the desktop. 3. Open the InventoryLedger folder and double-click InventoryLedger.exe . 4. If Windows says \"Windows protected your PC\", click More info , then Run anyway . It asks once, because the program is not code-signed yet. 5. Your ledgers are saved in the data folder beside InventoryLedger.exe . Keep the folder together when you move or back it up. Mac (Apple silicon, M1 or later; Intel Macs are not supported yet) 1. Download InventoryLedger-mac-arm64.dmg from /download . 2. Open it and drag Inventory Ledger into Applications . 3. The first time, right-click (or Control-click) Inventory Ledger in Applications, choose Open , then Open again. It asks once, because the program is not notarized yet. 4. On macOS 15 or later, if there is no Open button: System Settings Privacy & Security , scroll down, Open Anyway . 5. Your ledgers are saved"
+   },
+   {
+    "name": "lib-manage",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "CSS",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2024-04-10T02:19:27Z",
+    "url": "https://github.com/YashJoshi2109/lib-manage",
+    "languages": {
+     "CSS": 1084,
+     "HTML": 1041,
+     "JavaScript": 997
+    },
+    "readme": null
+   },
+   {
+    "name": "Library_management",
+    "fork": false,
+    "description": "Production phrase v_2.0",
+    "homepage": null,
+    "language": "HTML",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2024-04-10T00:58:49Z",
+    "url": "https://github.com/YashJoshi2109/Library_management",
+    "languages": {
+     "HTML": 5342,
+     "Python": 3945
+    },
+    "readme": "."
+   },
+   {
+    "name": "library_management_system",
+    "fork": true,
+    "description": "A library management app made with Flutter framework",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2021-01-09T16:13:17Z",
+    "url": "https://github.com/YashJoshi2109/library_management_system",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "Library-Management-System-Flutter",
+    "fork": true,
+    "description": "DSC KIIT",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 1,
+    "pushedAt": "2021-01-16T11:37:24Z",
+    "url": "https://github.com/YashJoshi2109/Library-Management-System-Flutter",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "merc",
+    "fork": true,
+    "description": "Exact long-context Qwen4-35B-A3B on Apple Silicon with the K/V cache on the SSD (private V1 staging)",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-12-10T00:23:18Z",
+    "url": "https://github.com/YashJoshi2109/merc",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "merchant-pulse",
+    "fork": false,
+    "description": "Sales anomaly detection + prescriptive recommendations for merchants: GCP-style design, runnable Streamlit demo",
+    "homepage": null,
+    "language": "Python",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-05T02:13:42Z",
+    "url": "https://github.com/YashJoshi2109/merchant-pulse",
+    "languages": {
+     "Python": 192992,
+     "Dockerfile": 637
+    },
+    "readme": "Merchant Pulse Live demo: (Streamlit Community Cloud) · (Google Cloud Run) Sales anomaly detection and prescriptive recommendations for merchants, built as a runnable demo of a GCP-native design. Every component mirrors one box in the architecture (system HLD, MLOps loop, detection ensemble, eval harness, nightly run); the Streamlit app explains each page in two columns: what runs here, and what runs on GCP in production. Designed and built end to end by Yash Joshi (Senior Data Scientist · ML Engineer): synthetic data engine, detection ensemble, uplift model, evaluation harness, MLOps registry, Streamlit app and the Cloud Run deployment. October 2026. Run bash uv venv --python 3.12 .venv or python3.12 -m venv .venv uv pip install --python .venv/bin/python -r requirements.txt .venv/bin/python scripts/bootstrap.py synthetic data, features, train v1, eval + gate, backfill 30 days of alerts .venv/bin/streamlit run app/Home.py .venv/bin/python -m pytest -q tests Optional: export GEMINI API KEY=... and pip install google-genai to have Gemini write merchant notes and answer Text2SQL questions. Without it, notes come from a deterministic template and the Ask box uses a pattern grammar. What is where component (diagram) module production equivalent --- --- --- Sources, ingestion merchant pulse/synth.py , page 1 POS → Pub/Sub → Dataflow → BigQuery raw Warehouse merchant pulse/store.py (parquet + DuckDB views) BigQuery Features merchant pulse/features.py Dataform Detection ensemble merchant pulse/detectors.py Vertex AI batch scoring / Cloud Run job Episodes, reconciliation episodes.py , reconcile.py same code Attribution attribution.py (rules + SHAP) same code Prescriptive layer prescribe.py (T-learner uplift) EconML on Vertex AI Narrative narrative.py (template, optional Gemini) Gemini on Vertex AI Eval harness + gate evaluate.py Vertex AI pipeline eval step Registry, canary, rollback registry.py Model Registry + Cloud Run traffic split Monitoring monitoring.py (PSI, alert rate, feedback precision) Vertex AI Model Monitoring Nightly run pipeline.py , scripts/bootstrap.py Cloud Scheduler → Vertex AI pipeline Ask (Text2SQL) text2sql.py Gemini + BigQuery Data Synthetic, M5-shaped: 3 states, 10 stores, 3 categories, 7 departments, 28 items → 280 item×store daily series, 2024-01-01 to 2025-12-31. Weekday and yearly seasonality, SNAP issuance days per state, named holidays (Christmas closed), weekly prices with 10–30% promotions and item-level elasticity, negative-binomia"
+   },
+   {
+    "name": "NASA-Turbofan-Engine-Degradation-Simulation",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "Jupyter Notebook",
+    "topics": [],
+    "stars": 1,
+    "pushedAt": "2026-01-05T05:09:28Z",
+    "url": "https://github.com/YashJoshi2109/NASA-Turbofan-Engine-Degradation-Simulation",
+    "languages": {
+     "Jupyter Notebook": 6695624,
+     "Python": 61536
+    },
+    "readme": "NASA Turbofan Engine Degradation – RUL Prediction Streamlit app for predicting Remaining Useful Life (RUL) of turbofan engines using the NASA C-MAPSS FD001 dataset. Live App: What’s inside - Interactive Streamlit frontend (EDA, feature engineering, regression/classification models, comparisons, predictions) - Ready-to-run notebook with the full ML pipeline - Pre-trained model pickles + scaler for quick inference - Data download automated via KaggleHub run the app streamlit run app.py Data - Dataset: NASA C-MAPSS FD001 (Kaggle) - Data is pulled automatically on first run via KaggleHub. If download is blocked, download manually from Kaggle and place under ~/.cache/kagglehub/datasets/behrad3d/nasa-cmaps/CMaps . App pages - Home : overview, links, author, dataset info - Data Overview : load data, preview, stats, missing checks, lifetime histograms - EDA : correlations, sensor evolution, sensor vs RUL, distributions - Feature Engineering : RUL calc, clipping, constant feature removal - Regression Models : Linear Regression, SVR, Random Forest, XGBoost (with metrics/plots) - Classification Models : SVC, RF, Naive Bayes, KNN (with confusion matrices/report) - Model Comparison : side-by-side charts for regression and classification - Predictions : manual, CSV upload, or validation sample; supports pickled models - Performance Analysis : error and metric breakdowns Architecture level mermaid flowchart LR A[Raw C-MAPSS FD001] -- B[Load & RUL Calc] B -- C[Feature Engineering clipping, drop constants, scaling] C -- D[Model Training Regression & Classification] C -- E[Pickle Export models + scaler + feature info] E -- F[Streamlit App Predictions & Visualization] D -- F Repository layout - app.py — Streamlit frontend - nasa-predictive-maintenance-rul.ipynb — full exploratory notebook - models/ — pre-trained pickles (scaler, models, feature info) - requirements.txt — app dependencies Notes for Streamlit Cloud - Ensure requirements.txt is present in the repo root. Author Built by Yash Joshi . Feel free to reach out with feedback or issues."
+   },
+   {
+    "name": "NFT-4-Students-",
+    "fork": true,
+    "description": null,
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:39:41Z",
+    "url": "https://github.com/YashJoshi2109/NFT-4-Students-",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "OpenEnv",
+    "fork": true,
+    "description": "An interface library for RL post training with environments. ",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:45:29Z",
+    "url": "https://github.com/YashJoshi2109/OpenEnv",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "OpenEnv_Hack",
+    "fork": false,
+    "description": "OpenEnv Hackathon SF ",
+    "homepage": "https://huggingface.co/spaces/yashj2110/negotiation-arena-v2",
+    "language": "Jupyter Notebook",
+    "topics": [
+     "ai-agents",
+     "huggingface-spaces",
+     "openenv",
+     "qwen3",
+     "snorkel"
+    ],
+    "stars": 2,
+    "pushedAt": "2026-03-08T19:29:07Z",
+    "url": "https://github.com/YashJoshi2109/OpenEnv_Hack",
+    "languages": {
+     "Jupyter Notebook": 908066,
+     "Python": 58070,
+     "Dockerfile": 587
+    },
+    "readme": "--- title: SalaryNegotiationArena emoji: 🤝 colorFrom: blue colorTo: green sdk: gradio sdk version: \"4.20.0\" app file: app.py pinned: false license: mit --- 🤝 SalaryNegotiationArena OpenEnv Hackathon SF — Self-Improvement (Statement 4) + Snorkel AI An RL environment where LLM agents learn to negotiate salary packages against 5 simulated hiring experts with hidden priorities that shift over time. Live App : Model : Metrics: Training Metrics Result Training Loss Curve & Baseline vs GRPO Comparison Reward System: 3-Component Formula Total Reward = 0.2 × Format + 0.5 × Negotiation + 0.3 × Deal Quality Component Weight What it measures Score ----------- -------- ----------------- ------- Format 20% Valid action type (propose, counter, accept, reject, walk away) 1.0 valid, 0.0 invalid Negotiation 50% Outcome quality — deal terms vs baseline ($140k, 2.5%, 90 days) +1.0 above baseline, +0.5 at baseline, -1.0 no deal, +0.2 early close bonus, -0.1 per turn Deal Quality 30% Snorkel-weighted utility across 4 labeling profiles +0.3 if utility ≥ 0.5, else 0.0 Deal Quality: Snorkel-Weighted Labeling Profiles Each profile is a different \"judge\" evaluating the same deal with different priorities: Profile Salary Weight Equity Weight Start Date Weight Prioritizes --------- :---: :---: :---: ------------- Balanced 0.4 0.3 0.3 Equal mix Cash-heavy 0.7 0.1 0.2 Maximize salary Equity-heavy 0.2 0.6 0.2 Maximize equity Fast-start 0.2 0.2 0.6 Start ASAP Example: Deal closes at $150k salary, 3% equity, start in 30 days. Step Salary Equity Start Date ------ :---: :---: :---: Raw value $150,000 3.0% 30 days Normalized (0–1) 150k/200k = 0.75 3%/5% = 0.60 1 − 30/180 = 0.83 Balanced profile score: 0.4×0.75 + 0.3×0.60 + 0.3×0.83 = 0.73 → ≥ 0.5 → reward = +0.3 The profile rotates with the expert, so the agent can't optimize for just one definition of \"good deal.\" --- Screenshots: Deal Reached (Turn 1 — Rapport-building) Multi-Turn Negotiation Accept Deal No Deal (Exceeded Salary Cap) Marcus Rivera (CFO) — Aggressive Expert, Deal on Turn 1 Key Innovation - 5 Expert Personas with distinct personalities, deal-breakers, and hidden priorities - Information Asymmetry — agent must infer expert priorities from conversational cues - CurriculumManager — agent's weaknesses drive next epoch's training data - SelfPlayChallenger — epoch N model becomes epoch N+1 opponent - Snorkel Drift — preferences shift every 8 episodes Architecture Agent (Qwen2.5-1.5B) ←→ OpenEnv MCPEnvironment ←→ Expert Challenger"
+   },
+   {
+    "name": "Predict_Disaster_MLH_Hackathon",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "Python",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2024-04-27T21:23:05Z",
+    "url": "https://github.com/YashJoshi2109/Predict_Disaster_MLH_Hackathon",
+    "languages": {
+     "Python": 11647
+    },
+    "readme": "DISASTER IMPACT PREDICTION MODEL 1. We predicted the Reconstruction cost. 2. Possibility of people getting injured during disaster. 3. Potential impact on various regions. 4. The number of first responders required in case of an emergency. 5. Availability of resources such as food and clean water during the disaster. 6. Evacuation plan and communication between affected and the first responders. 7. Shelters required during the case of emergency in the specific regions."
+   },
+   {
+    "name": "QuantTrade-AI",
+    "fork": false,
+    "description": "QuantCopilot is an AI-powered trading and research terminal that blends real-time, TradingView-style charts with an intelligent copilot chat. It ingests market data, news, and filings, then uses machine learning, RAG, and large language models to explain price moves, summarize documents, and highlight risks. ",
+    "homepage": "https://quanttrade.us",
+    "language": "Python",
+    "topics": [],
+    "stars": 22,
+    "pushedAt": "2026-12-05T03:32:39Z",
+    "url": "https://github.com/YashJoshi2109/QuantTrade-AI",
+    "languages": {
+     "Python": 10894246,
+     "TypeScript": 6111168,
+     "HTML": 107711,
+     "CSS": 102126,
+     "GDScript": 36957,
+     "Shell": 17677,
+     "JavaScript": 13258,
+     "Dockerfile": 8299
+    },
+    "readme": "QuantTrade AI AI-powered global trading & research platform — real-time markets, copilot intelligence, SEC filings RAG, backtesting, and geopolitical risk monitoring. Live: --- What It Does QuantTrade AI is a full-stack financial intelligence platform that combines real-time market data from 12 global exchanges with AI-driven research tools. Think Bloomberg terminal meets AI copilot — built for traders, analysts, and researchers who want institutional-grade insight without institutional cost. --- Features Markets & Data - Global Markets Dashboard — Real-time indices, sector heatmaps, and movers across NYSE, NASDAQ, NSE, LSE, TSE, HKEX, SSE, KSC, ASX, SAO, and more - Ranked Stock Universe — 800+ curated stocks across 12 exchanges (US: 300 · India: 100 · UK: 75 · Canada: 50 · Germany: 50 · France: 40 · Japan: 50 · HK: 40 · China: 40 · Korea: 20 · Australia: 20 · Brazil: 15), ranked by market cap + dollar volume + index membership - Continent Tabs — Americas / Europe / Asia / Oceania / Africa view with per-exchange breakdown - Stock Snapshot Modal — Live price, sparkline chart (Yahoo Finance), 52W high/low, P/E, market cap, avg volume (Finnhub basic-financials) - Real-time Indices — World exchange indices with 60s auto-refresh and session % change - Gainers & Losers — Live movers from actual quote cache, no fake data Research Copilot - AI Chat — Claude/OpenAI-powered assistant with tool calling: live quotes, news, indicators, SEC filings, watchlist - Symbol Deep Dive — TradingView-style chart, technical indicators, fundamental panel, news feed - SEC Filings RAG — Retrieval-augmented analysis of 10-K, 10-Q, 8-K filings via LangChain + vector store - Agentic RAG Copilot — LangGraph-powered supervisor with 6 specialized agents (research, comparison, screener, portfolio, earnings, general). 5-stage retrieval: HyDE → hybrid dense/sparse search → Cohere rerank → parent-child expansion → citation assembly. 500K+ SEC filings corpus (10-K, 10-Q, 8-K) in Qdrant vector store with BM25 sparse + Titan v2 dense encoding. Redis sliding-window conversation memory with Haiku compression. - Finnhub Panels — Insider transactions, analyst recommendations, IPO calendar, company news, basic financials - Ideas Lab — AI-generated trade ideas with catalyst, risk/reward, entry/exit levels Strategy & Risk - Backtesting Engine — Rule-based strategy simulation with equity curve, drawdown, Sharpe ratio - Risk Analysis — VaR, beta, correlation heatmap, portfolio risk scoring - Watchlist — "
+   },
+   {
+    "name": "Random06",
+    "fork": false,
+    "description": "DMCE Hackathon",
+    "homepage": null,
+    "language": "Java",
+    "topics": [],
+    "stars": 1,
+    "pushedAt": "2022-10-03T15:23:48Z",
+    "url": "https://github.com/YashJoshi2109/Random06",
+    "languages": {
+     "Java": 35875
+    },
+    "readme": "Hi there 👋 Here are some ideas to know me: - 🔭 I’m currently studying in DMCE ... - 🌱 I’m currently learning agile technlogy, blockchain, python ... - 👯 I’m looking forward to get myself busy in coding ... - 💬 Ask me about programming and space ... - ⚡ Fun fact: THERE ARE MORE TREES ON EARTH THAN STARS IN THE MILKY WAY...."
+   },
+   {
+    "name": "React",
+    "fork": true,
+    "description": null,
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-12-08T17:41:06Z",
+    "url": "https://github.com/YashJoshi2109/React",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "rehabtx",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "HTML",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2024-08-09T07:43:43Z",
+    "url": "https://github.com/YashJoshi2109/rehabtx",
+    "languages": {
+     "HTML": 358426,
+     "SCSS": 226382,
+     "JavaScript": 108194,
+     "CSS": 24719,
+     "PHP": 77
+    },
+    "readme": "�� \u0000 \u0000r\u0000e\u0000h\u0000a\u0000b\u0000t\u0000x\u0000 \u0000 \u0000"
+   },
+   {
+    "name": "sample",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "Python",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2023-08-02T16:27:38Z",
+    "url": "https://github.com/YashJoshi2109/sample",
+    "languages": {
+     "Python": 6
+    },
+    "readme": null
+   },
+   {
+    "name": "ShreyasCodeStar",
+    "fork": true,
+    "description": "Repository created by AWS CodeStar.",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2021-10-29T07:50:20Z",
+    "url": "https://github.com/YashJoshi2109/ShreyasCodeStar",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "Social-Media-using-PHP-",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "PHP",
+    "topics": [],
+    "stars": 1,
+    "pushedAt": "2021-06-23T15:10:17Z",
+    "url": "https://github.com/YashJoshi2109/Social-Media-using-PHP-",
+    "languages": {
+     "PHP": 1020406,
+     "JavaScript": 77735,
+     "CSS": 71076
+    },
+    "readme": "Social-Media-using-PHP-"
+   },
+   {
+    "name": "special-couscous",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "TypeScript",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:36:43Z",
+    "url": "https://github.com/YashJoshi2109/special-couscous",
+    "languages": {
+     "TypeScript": 305063,
+     "JavaScript": 12650,
+     "CSS": 6140,
+     "Dockerfile": 1726,
+     "Shell": 314
+    },
+    "readme": "HotelShift Pro - Premium Employee Management & Time Tracking A production-grade employee management system with glassmorphism UI, real-time clocking, timesheet calendars, voucher scanning, and comprehensive admin dashboard. 🎯 Project Overview HotelShift Pro is a modern PWA designed for hospitality staff and managers. It provides: - Employee App : Clock in/out, timesheet tracking, paystub estimation, voucher scanning - Admin Portal : Live ops dashboard, employee management, payroll processing, audit logs - Glass UI Design : Premium, minimal, trustworthy interface - Real-time Sync : WebSocket support for live presence tracking - Offline Support : PWA with offline-first sync queue 🏗️ Architecture Tech Stack Frontend: Next.js 14 + React 18 + TypeScript + Tailwind CSS Backend: Next.js API Routes + Prisma ORM Database: PostgreSQL Styling: Tailwind CSS with custom Glass UI tokens State: TanStack Query + Zustand Real-time: Socket.io (optional, extensible) Folder Structure src/ ├── app/ Next.js app router │ ├── layout.tsx Root layout │ ├── page.tsx Landing page │ ├── employee/ Employee app routes │ │ ├── page.tsx Home/clocking │ │ ├── timesheet/ Timesheet calendar │ │ ├── pay/ Paystub estimation │ │ ├── vouchers/ Voucher scanning │ │ └── settings/ Employee settings │ ├── admin/ Admin portal routes │ │ ├── page.tsx Overview dashboard │ │ ├── employees/ Employee management │ │ ├── time-logs/ Time log audits │ │ ├── payroll/ Payroll processing │ │ ├── vouchers/ Voucher management │ │ ├── audit/ Audit logs │ │ └── settings/ Admin settings │ ├── login/ Employee login │ └── globals.css Global styles │ ├── components/ │ ├── ui/ Reusable UI components │ │ ├── GlassUI.tsx Glass card, chips, KPI tiles │ │ └── Button.tsx Button, BottomSheet, Drawer │ ├── employee/ Employee-specific components │ │ ├── EmployeeNavBar.tsx Bottom navigation │ │ ├── StatusCard.tsx Clocking status & timer │ │ └── TimelineCalendar.tsx Shift calendar grid │ └── admin/ │ └── AdminSidebar.tsx Admin navigation │ ├── lib/ │ ├── api.ts Typed API client (fetch + cookies) │ ├── queryClient.ts TanStack Query setup │ └── utils.ts Helper functions │ ├── types/ │ └── index.ts TypeScript definitions │ ├── store/ Zustand stores (auth, UI state) └── hooks/ Custom React hooks 🎨 Design System Glass Effect Specification css / Glass Container / .glass { background: rgba(255, 255, 255, 0.10-0.18); backdrop-filter: blur(16-24px); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: subtle layered (2-3 shadows); }"
+   },
+   {
+    "name": "sturdy-broccoli",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "CSS",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:31:20Z",
+    "url": "https://github.com/YashJoshi2109/sturdy-broccoli",
+    "languages": {
+     "CSS": 1508485,
+     "HTML": 1211503,
+     "Python": 80599,
+     "JavaScript": 50181,
+     "SCSS": 6876,
+     "Procfile": 32
+    },
+    "readme": "edukrishnaa \u0000 \u0000s\u0000t\u0000u\u0000r\u0000d\u0000y\u0000-\u0000b\u0000r\u0000o\u0000c\u0000c\u0000o\u0000l\u0000i\u0000 \u0000 \u0000"
+   },
+   {
+    "name": "super-system",
+    "fork": false,
+    "description": null,
+    "homepage": "https://super-system-ten.vercel.app",
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:33:43Z",
+    "url": "https://github.com/YashJoshi2109/super-system",
+    "languages": {
+     "JavaScript": 207385,
+     "CSS": 9583,
+     "HTML": 2875
+    },
+    "readme": null
+   },
+   {
+    "name": "test",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2021-10-27T05:31:27Z",
+    "url": "https://github.com/YashJoshi2109/test",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "turbo_folio",
+    "fork": false,
+    "description": null,
+    "homepage": "https://port-folio-amber-phi.vercel.app",
+    "language": "TypeScript",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-12-11T04:38:50Z",
+    "url": "https://github.com/YashJoshi2109/turbo_folio",
+    "languages": {
+     "TypeScript": 698948,
+     "Python": 19858,
+     "CSS": 5251,
+     "Shell": 737,
+     "JavaScript": 432
+    },
+    "readme": "turbo folio - Emails are sent from Portfolio Contact to . - The route is src/app/api/contact/route.ts and the form posts to /api/contact ."
+   },
+   {
+    "name": "ui_screen",
+    "fork": true,
+    "description": null,
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2022-07-06T15:11:26Z",
+    "url": "https://github.com/YashJoshi2109/ui_screen",
+    "languages": {},
+    "readme": null
+   },
+   {
+    "name": "VR-video-player",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "Python",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2024-04-18T04:54:32Z",
+    "url": "https://github.com/YashJoshi2109/VR-video-player",
+    "languages": {
+     "Python": 2604
+    },
+    "readme": "VR-video-player"
+   },
+   {
+    "name": "wadegatichs",
+    "fork": false,
+    "description": "Website Development",
+    "homepage": null,
+    "language": "HTML",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2023-12-16T06:11:03Z",
+    "url": "https://github.com/YashJoshi2109/wadegatichs",
+    "languages": {
+     "HTML": 119226,
+     "CSS": 62524,
+     "JavaScript": 21149,
+     "PHP": 699
+    },
+    "readme": null
+   },
+   {
+    "name": "yash",
+    "fork": false,
+    "description": "Library Management system",
+    "homepage": null,
+    "language": "Dart",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2022-04-20T18:38:18Z",
+    "url": "https://github.com/YashJoshi2109/yash",
+    "languages": {
+     "Dart": 7932,
+     "HTML": 3920,
+     "Swift": 404,
+     "Java": 135,
+     "Objective-C": 38
+    },
+    "readme": "yash A new Flutter project. Getting Started This project is a starting point for a Flutter application. A few resources to get you started if this is your first Flutter project: - Lab: Write your first Flutter app - Cookbook: Useful Flutter samples For help getting started with Flutter, view our online documentation, which offers tutorials, samples, guidance on mobile development, and a full API reference."
+   },
+   {
+    "name": "yash1",
+    "fork": false,
+    "description": null,
+    "homepage": null,
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-11-25T02:35:45Z",
+    "url": "https://github.com/YashJoshi2109/yash1",
+    "languages": {
+     "JavaScript": 326132,
+     "HTML": 4751,
+     "SCSS": 4425,
+     "Dockerfile": 368
+    },
+    "readme": "React Berry Dashboard Berry is a creative React Dashboard build using the Material-UI. It is meant to be the best User Experience with highly customizable feature-riched pages. It is a complete game-changer React Dashboard with an easy and intuitive responsive design as on retina screens or laptops. The product comes with a simple JWT authentication flow: login / register / logout powered by an open-source Node JS API Backend via Passport Library. Features - Modern aesthetics UI design - Designed by CodedThemes - React, Redux, Redux-persist - Authentication: JWT Login/Register/Logout - Full-stack Ready using a Node JS API Server (open-source project) - Server Features - Typescript / SQLite Persistence / TypeORM / Joy (validation) - Passport library - passport-jwt strategy. Links React Node JS Berry - product page React Node JS Berry - LIVE Demo Free Support via Github (issues tracker) and Discord. Related Products: - PRO Version : Full-Stack React Berry PRO - Django API Backend - Django React Berry - open-source project - Flask API Backend - Flask React Berry - open-source project Note : This product can be used with other API Servers for a complete fullstack experience. ALL API servers use an unified interface - Django API Server - open-source product - Flask API Server - open-source product - Node JS API Server - open-source product / Typescript / SQLite / TypeORM / Joy for validation - Node JS API Server PRO - commercial product - Typescript / SQLite / TypeORM / Joy Validation / Docker - Typescript / MongoDB / Mongoose / Joy Validation / Docker (separate branch, same project) How to use it To use the product Node JS ( = 12.x) is required and GIT to clone/download the project from the public repository. Step 1 - Clone the project bash $ git clone $ cd react-berry-dashboard Step 2 - Install dependencies via NPM or yarn bash $ npm i // OR $ yarn Step 3 - Start in development mode bash $ npm run start // OR $ yarn start Configure the backend server The product comes with a usable JWT Authentication flow that provides only the basic requests: login/logout/register. API Server URL - src/config/constant.js javascript const config = { ... API SERVER: ' // API Server Descriptor - POSTMAN Collection The API Server signature is provided by the Unified API Definition - API POSTMAN Collection - can be used to mock (simulate) the backend server or code a new one in your preferred framework. Node JS API Server The product is also open-source and is already configured "
+   },
+   {
+    "name": "YashJoshi2109",
+    "fork": false,
+    "description": "Personal Portfolio and Professional README",
+    "homepage": null,
+    "language": null,
+    "topics": [],
+    "stars": 0,
+    "pushedAt": "2026-12-11T00:17:28Z",
+    "url": "https://github.com/YashJoshi2109/YashJoshi2109",
+    "languages": {},
+    "readme": "💫 About Me - 🎓 MS Data Science @ University of Texas at Arlington - 🤝 Collaborating on: End-to-end DS solutions, Hackathons, MLOps, AI in education/sustainability/smart cities - 🌱 Currently learning: Advanced data engineering, transformer models, cloud-native AI (AWS/GCP) - 💬 Ask me about: ML pipeline design, LLMs, FastAPI + Docker deployment, hackathon architecture - 🤗 AI Builder: Trained & published multi-modal AI models on HuggingFace spanning NLP, computer vision, and generative AI - ⚡ Fun fact: Built a full CI/CD analytics dashboard (Jenkins + Docker + K8s + GitHub Actions) in a single hackathon weekend 🌐 Socials 🛠️ Tech Stack Languages ML / AI Data Engineering Databases Cloud DevOps / MLOps Frameworks & IDEs 📊 GitHub Stats 📋 Profile Summary 🐍 Contribution Snake ---"
+   }
+  ]
+ },
+ "papers": [
+  {
+   "doi": "10.1109/HCI49431.2024.10251506",
+   "link": "https://doi.org/10.1109/HCI49431.2024.10251506",
+   "status": "unavailable",
+   "title": "Early Sepsis Prediction Using Machine Learning in ICU Patients Using XGBoost and LSTM",
+   "venue": "IEEE Conference on Healthcare Informatics 2024",
+   "year": "2024"
+  },
+  {
+   "doi": "10.1007/978-3-031-36402-0_56",
+   "link": "https://doi.org/10.1007/978-3-031-36402-0_56",
+   "status": "ok",
+   "title": "EduKrishnaa: A Career Guidance Web Application Based on Multi-intelligence Using Multiclass Classification Algorithm",
+   "venue": "Lecture Notes in Computer Science",
+   "year": "2023",
+   "authors": 7,
+   "abstract": null
+  }
+ ],
+ "kaggle": {
+  "source": "kaggle",
+  "status": "bio-only",
+  "url": "https://www.kaggle.com/tea340yashjoshi",
+  "bio": "I’m Yash Joshi, a results-driven data scientist with a strong foundation in predictive modeling, statistical analysis, and end-to-end machine learning workflows. Currently pursuing my M.S. in Data Science, I bring hands-on experience from academic research, hackathon wins (HackUTA Champion, SIH Finalist), and industry internships focused on ETL pipelines, dashboarding, and business intelligence. Tools of Trade: Python, SQL, Pandas, scikit-learn, TensorFlow, Power BI, Tableau, FastAPI, Docker My work on Kaggle and GitHub includes building ML classifiers, regression pipelines, career recommendation systems, and CI/CD dashboards. I’m passionate about turning raw data into actionable insights—whether that’s improving operational efficiency, forecasting trends, or uncovering patterns hidden in millions of rows. Let’s connect, collaborate, and learn together—feel free to explore my notebooks, datasets, and projects!",
+  "note": "Only the public profile bio is readable; competitions/notebooks are JS-rendered."
+ },
+ "linkedin": {
+  "source": "linkedin",
+  "status": "unavailable",
+  "url": "https://linkedin.com/in/yash-joshi21",
+  "reason": "login/captcha wall"
+ }
+}

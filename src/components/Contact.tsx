@@ -3,6 +3,7 @@
 import { FormEvent, useState } from 'react';
 import { SectionHead } from './Reveal';
 import { profile } from '@/lib/content';
+import LocalClock from './LocalClock';
 
 type Status = { kind: 'idle' | 'sending' | 'ok' | 'err'; msg?: string };
 
@@ -42,6 +43,15 @@ export default function Contact() {
             {profile.email}
           </a>
           <p className="mt-6 text-mute">Email is the fastest way to reach me. Based in {profile.location}.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-line py-4 font-mono text-xs uppercase tracking-widest">
+            <p className="flex items-center gap-2">
+              <span aria-hidden className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-acid opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-acid" /></span>
+              <span className="text-mute">Yash&apos;s time</span> <LocalClock withDate className="text-paper" />
+            </p>
+            <a href="/schedule" className="btn btn-primary min-h-[44px]">
+              Book a call →
+            </a>
+          </div>
           <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-widest">
             {[
               ['LinkedIn', profile.linkedin],

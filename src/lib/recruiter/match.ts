@@ -56,7 +56,7 @@ function rrf(rankings: { idx: number }[][], k = 60, depth = 20): Map<number, num
 /* ----------------------------- chunk helpers ----------------------------- */
 
 const isList = (id: string) => id.startsWith('skill-');
-const isWork = (id: string) => /^(exp|proj|cap|more|pub|stat)-/.test(id);
+const isWork = (id: string) => /^(exp|proj|cap|more|pub|stat|gh|paper)-/.test(id);
 function group(source: string): string {
   return /^(Project|Experience|Research)/.test(source) ? source : source.split(' · ')[0];
 }
@@ -288,7 +288,7 @@ export function analyze(input: AnalyzeInput): MatchResult {
         score: hasWork ? 0.6 : 0.5,
         evidence,
         note: hasWork
-          ? `Found only in ${names[0]}; one source, limited depth.`
+          ? `Found only in ${names[0]}${evidence.some((e) => e.chunkId.startsWith('gh-')) ? ' (public repository evidence, not on the résumé skills list)' : ''}; one source, limited depth.`
           : 'Listed in the skills section only; no project or role evidence found.',
       };
     }

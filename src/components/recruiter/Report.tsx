@@ -309,6 +309,7 @@ export default function Report({ result: r, reduced, onAskCopilot, onReset }: { 
           <button type="button" onClick={copy} className={btn}>{copied ? 'Copied' : 'Copy report as text'}</button>
           <button type="button" onClick={download} className={btn}>Download JSON</button>
           <button type="button" onClick={() => window.print()} className={btn}>Print / save PDF</button>
+          <a href="/schedule" className={btn}>Book a call</a>
           <a href={mailto} className={btn}>Email Yash</a>
           <button type="button" onClick={onAskCopilot} className={btn}>Ask the copilot about this role</button>
           <button type="button" onClick={onReset} className={btn}>Analyze another</button>

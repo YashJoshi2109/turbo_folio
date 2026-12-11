@@ -223,3 +223,4 @@ tsconfig.tsbuildinfo
 .env.local
 .env*.local
 .next-build
+.vercel

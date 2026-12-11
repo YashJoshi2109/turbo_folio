@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { nav, profile } from '@/lib/content';
+import LocalClock from './LocalClock';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -46,10 +47,10 @@ export default function Navbar() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/80 backdrop-blur-md">
         <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-px origin-left bg-acid" />
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8" aria-label="Primary">
-          <a href="#home" className="py-2 font-display text-sm font-extrabold uppercase tracking-wider">
+          <a href="#home" className="whitespace-nowrap py-2 font-display text-sm font-extrabold uppercase tracking-wider">
             Yash Joshi<span className="text-acid">.</span>
           </a>
-          <ul className="hidden items-center gap-7 lg:flex">
+          <ul className="hidden items-center gap-5 xl:gap-7 lg:flex">
             {nav.map((n) => (
               <li key={n.href}>
                 <a
@@ -61,8 +62,17 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
+            <li className="hidden 2xl:block">
+              <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-mute" aria-label="Yash's local time in Dallas">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-acid" />
+                <LocalClock />
+              </p>
+            </li>
             <li>
-              <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('recruiter:open'))} className="font-mono text-xs uppercase tracking-widest text-acid hover:underline">
+              <a href="/schedule" className="whitespace-nowrap font-mono text-xs uppercase tracking-widest text-mute transition-colors hover:text-acid">Book a call</a>
+            </li>
+            <li>
+              <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('recruiter:open'))} className="whitespace-nowrap font-mono text-xs uppercase tracking-widest text-acid hover:underline">
                 For recruiters
               </button>
             </li>

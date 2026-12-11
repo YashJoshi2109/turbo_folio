@@ -2,13 +2,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AnalyzeInput, MatchResult } from '@/lib/recruiter/types';
 import Launcher from './Launcher';
+import WindowFrame from '../WindowFrame';
 import InputPanel from './InputPanel';
 import Pipeline, { type LinkInfo } from './Pipeline';
 import LinkFlow from './LinkFlow';
 import Report from './Report';
 
 type Phase = 'input' | 'link' | 'running' | 'report';
-const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
 
 export default function RecruiterMatch() {
   const [open, setOpen] = useState(false);
@@ -20,9 +20,8 @@ export default function RecruiterMatch() {
   const [jdText, setJdText] = useState('');
   const [hint, setHint] = useState<string | null>(null);
   const [reduced, setReduced] = useState(false);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const [minimized, setMinimized] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const returnFocus = useRef<HTMLElement | null>(null);
   const openRef = useRef(false);
 
   useEffect(() => { setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches); }, []);
@@ -30,46 +29,20 @@ export default function RecruiterMatch() {
   const openDialog = useCallback(() => {
     if (openRef.current) return;
     openRef.current = true;
-    returnFocus.current = document.activeElement as HTMLElement | null;
+    setMinimized(false);
     setOpen(true);
   }, []);
   const close = useCallback(() => {
     openRef.current = false;
     setOpen(false);
-    setTimeout(() => returnFocus.current?.focus?.(), 0);
+    setMinimized(false);
   }, []);
 
   useEffect(() => {
-    const on = () => openDialog();
+    const on = () => { if (openRef.current) setMinimized(false); else openDialog(); };
     window.addEventListener('recruiter:open', on);
     return () => window.removeEventListener('recruiter:open', on);
   }, [openDialog]);
-
-  // scroll lock
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = prev; };
-  }, [open]);
-
-  // Esc + focus trap
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
-      if (e.key !== 'Tab' || !dialogRef.current) return;
-      const els = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.offsetParent !== null);
-      if (!els.length) return;
-      const first = els[0], last = els[els.length - 1];
-      const a = document.activeElement;
-      if (e.shiftKey && (a === first || !dialogRef.current.contains(a))) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && (a === last || !dialogRef.current.contains(a))) { e.preventDefault(); first.focus(); }
-    };
-    document.addEventListener('keydown', onKey, true);
-    const t = setTimeout(() => dialogRef.current?.querySelector<HTMLElement>('[role=tab][aria-selected=true], textarea')?.focus(), 30);
-    return () => { document.removeEventListener('keydown', onKey, true); clearTimeout(t); };
-  }, [open, close]);
 
   const analyze = useCallback(async (input: AnalyzeInput) => {
     setHint(null);
@@ -95,25 +68,38 @@ export default function RecruiterMatch() {
   const resolved = (r: { text: string; title?: string; url: string; link: LinkInfo }) => { setLink(r.link); setJdText(r.text); void analyze({ text: r.text, mode: 'url', url: r.url, title: r.title }); };
   const askCopilot = () => {
     const match = result;
-    close();
+    if (window.innerWidth < 768) close();
+    else setMinimized(true);
     setTimeout(() => window.dispatchEvent(new CustomEvent('copilot:open', { detail: { match, query: 'how can Yash help with this role' } })), 50);
   };
 
   return (
     <>
-      <Launcher open={open} onOpen={openDialog} />
-      {open && (
-        <div className="rm-dialog fixed inset-0 z-50 flex items-stretch justify-center bg-[#0b0b0c]/80 p-0 backdrop-blur-sm sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
-          <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="rm-title" className="flex h-full w-full max-w-6xl flex-col overflow-hidden border border-[#26262a] bg-[#0b0b0c] font-mono text-[#ecebe4] sm:h-auto sm:max-h-full sm:min-h-0 sm:flex-1">
-            <header className="rm-noprint flex items-center justify-between gap-3 border-b border-[#26262a] bg-[#131315] px-4 py-2.5">
-              <div className="min-w-0">
-                <h2 id="rm-title" className="truncate text-[13px] font-bold text-[#ecebe4] sm:text-[14px]">Recruiter Match <span className="font-normal text-[#8d8d93]">— role fit report</span></h2>
-              </div>
-              <button type="button" onClick={close} aria-label="Close recruiter match (Esc)" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-sm border border-[#26262a] px-2.5 text-[12px] text-[#8d8d93] hover:border-[#d6ff3f] hover:text-[#ecebe4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d6ff3f]">
-                <span className="hidden sm:inline">esc</span><span aria-hidden="true">✕</span>
-              </button>
-            </header>
-            <div ref={bodyRef} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-6">
+      <Launcher open={open && !minimized} onOpen={() => (open ? setMinimized(false) : openDialog())} />
+      <WindowFrame
+        open={open}
+        titleId="rm-title"
+        title="Recruiter Match"
+        subtitle="role fit report"
+        onClose={close}
+        defaultSize={{ w: 980, h: 680 }}
+        minSize={{ w: 520, h: 420 }}
+        maxFrac={{ w: 0.92, h: 0.86 }}
+        storageKey="recruiter"
+        minimized={minimized}
+        onMinimizedChange={setMinimized}
+        status={phase === 'running' || phase === 'link' ? 'analyzing…' : phase === 'report' ? 'report ready' : null}
+        dockIndex={1}
+        autoFocusSelector="[role=tab][aria-selected=true], textarea"
+        footerHint={
+          <>
+            <span>Transparent, evidence-linked fit score</span>
+            <span>Esc close · drag title to move · double-click to maximize</span>
+          </>
+        }
+      >
+        <div className="rm-dialog flex min-h-0 flex-1 flex-col">
+          <div ref={bodyRef} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-6">
               {phase === 'input' && (
                 <div className="mx-auto max-w-3xl space-y-4">
                   <p className="text-[13px] leading-relaxed text-[#8d8d93]">Paste a job description, scan a public job link, or list skills. You get a transparent, evidence-linked fit score for Yash, including the gaps.</p>
@@ -134,9 +120,8 @@ export default function RecruiterMatch() {
                 <Report result={result} reduced={reduced} onAskCopilot={askCopilot} onReset={reset} />
               )}
             </div>
-          </div>
-        </div>
-      )}
+</div>
+      </WindowFrame>
     </>
   );
 }

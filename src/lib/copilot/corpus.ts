@@ -15,6 +15,8 @@ import {
 } from '../content';
 import { projects, moreWork } from '../projects';
 import type { Chunk } from './types';
+import profileData from '../profile-data.json';
+import { manualProfileSections } from '../profile-sources';
 
 /* ------------------------------ tokenizer ------------------------------ */
 
@@ -132,5 +134,66 @@ add('contact-other', 'Contact', `Kaggle: ${profile.kaggle}. Resume (PDF): ${prof
 approach.forEach((a, i) =>
   add(`appr-${i}`, 'Approach', `${a.title} ${a.body} Principles: ${a.points.join(', ')}.`, '#about'),
 );
+
+/* ------------------- public profile evidence (appended) ------------------- */
+// Built from src/lib/profile-data.json (npx tsx scripts/sync-profile.ts) and the owner-pasted
+// sections in src/lib/profile-sources.ts. Existing chunk ids/text above are unchanged.
+// Forks are never described as built work; they are mentioned only as "forked/learning" counts.
+
+type Repo = {
+  name: string; fork: boolean; description: string | null; homepage: string | null; language: string | null;
+  languages: Record<string, number>; topics: string[]; stars: number; pushedAt: string | null; url: string; readme: string | null;
+};
+const gh = profileData.github as unknown as { status: string; languageTotals?: Record<string, number>; repos?: Repo[]; ownedCount?: number; forkCount?: number };
+const LANG_LABEL: Record<string, string> = { 'Jupyter Notebook': 'Jupyter Notebook', HTML: 'HTML', CSS: 'CSS', SCSS: 'SCSS' };
+const langName = (l: string) => LANG_LABEL[l] ?? l;
+const cut = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '...');
+
+if (gh.repos) {
+  const owned = gh.repos.filter((r) => !r.fork);
+  for (const r of owned) {
+    const readme = (r.readme ?? '').replace(/^---[\s\S]*?---/, '').trim();
+    const purpose = r.description?.trim() || (readme.length > 40 ? cut(readme, 320) : '');
+    if (!purpose) continue; // nothing factual to say beyond the language; counted in gh-langs
+    const langs = Object.entries(r.languages).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([l]) => langName(l));
+    const parts = [`${r.name} is an authored public GitHub repository by Yash.`, `Purpose: ${cut(purpose, 340)}`];
+    if (langs.length) parts.push(`Languages: ${langs.join(', ')}.`);
+    else if (r.language) parts.push(`Language: ${langName(r.language)}.`);
+    if (r.topics.length) parts.push(`Topics: ${r.topics.join(', ')}.`);
+    if (r.stars) parts.push(`${r.stars} GitHub star${r.stars > 1 ? 's' : ''}.`);
+    if (r.homepage) parts.push(`Live: ${r.homepage}.`);
+    add(`gh-${r.name}`, `GitHub · ${r.name}`, parts.join(' '), r.url);
+  }
+  const totals = Object.entries(gh.languageTotals ?? {});
+  const sum = totals.reduce((n, [, v]) => n + v, 0);
+  if (sum > 0) {
+    const share = (l: string, v: number) => `${langName(l)} ${v / sum >= 0.1 ? Math.round((v / sum) * 100) : Math.max(1, Math.round((v / sum) * 100))}%`;
+    const top = totals.filter(([, v]) => v / sum >= 0.005).slice(0, 10);
+    const primary = new Set(owned.map((r) => r.language).filter(Boolean) as string[]);
+    add(
+      'gh-langs',
+      'GitHub · languages',
+      `Across ${gh.ownedCount} authored public GitHub repositories, languages by code volume (approximate share): ${top.map(([l, v]) => share(l, v)).join(', ')}. ` +
+        `Primary languages of individual authored repos: ${[...primary].sort().map(langName).join(', ')}. ` +
+        `Object-oriented languages used in authored repos: ${['Java', 'Dart', 'PHP'].filter((l) => (gh.languageTotals ?? {})[l] || primary.has(l)).join(', ')}. ` +
+        `A further ${gh.forkCount} repositories are forks kept for learning and are not counted as authored work.`,
+      profile.github,
+    );
+  }
+}
+
+(profileData.papers as { status: string; title: string; venue: string; year: string; authors?: number | null; abstract?: string | null; link: string }[]).forEach(
+  (p, i) => {
+    const bits = [`${p.title}. ${p.venue}, ${p.year}.`];
+    if (p.authors) bits.push(`${p.authors} authors.`);
+    if (p.abstract) bits.push(`Abstract: ${cut(p.abstract, 400)}`);
+    add(`paper-${i}`, `Publication · ${cut(p.title, 60)}`, bits.join(' '), p.link);
+  },
+);
+
+const kg = profileData.kaggle as { status: string; bio?: string; url: string };
+if (kg.status === 'bio-only' && kg.bio) add('kaggle-bio', 'Kaggle · profile bio', `Kaggle profile bio (self-written, public): ${cut(kg.bio, 900)}`, kg.url);
+
+manualProfileSections.forEach((m) => add(`manual-${m.id}`, `${m.source} · ${m.title}`, m.text, m.href));
 
 export const corpus: Chunk[] = raw.map((c) => ({ ...c, tokens: tokenize(`${c.source} ${c.text}`).length }));

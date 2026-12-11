@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ask } from '@/lib/copilot/engine';
 import { tokenize } from '@/lib/copilot/corpus';
 import type { Trace } from '@/lib/copilot/types';
@@ -11,10 +10,9 @@ import Blueprint from './Blueprint';
 import Inspector from './Inspector';
 import ChatPane, { answerWords, type Turn } from './ChatPane';
 import Launcher from './Launcher';
+import WindowFrame from '../WindowFrame';
 
 type Phase = 'idle' | 'running' | 'done';
-
-const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 function Metric({ k, v }: { k: string; v: string }) {
   return (
@@ -49,10 +47,9 @@ export default function Copilot() {
   const [phase, setPhase] = useState<Phase>('idle');
   const [activeId, setActiveId] = useState<number | null>(null);
   const [tab, setTab] = useState<'chat' | 'blueprint'>('chat');
+  const [minimized, setMinimized] = useState(false);
 
-  const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const returnFocus = useRef<HTMLElement | null>(null);
   const runId = useRef(0);
   const skipRef = useRef(false);
   const wakers = useRef<Set<() => void>>(new Set());
@@ -69,7 +66,7 @@ export default function Copilot() {
   }, [open, llm]);
 
   const openDialog = useCallback(() => {
-    returnFocus.current = document.activeElement as HTMLElement | null;
+    setMinimized(false);
     setOpen(true);
   }, []);
   const closeDialog = useCallback(() => {
@@ -79,6 +76,7 @@ export default function Copilot() {
     setTurns((ts) => ts.map((t) => ({ ...t, stagesShown: t.trace.stages.length, wordsShown: answerWords(t.trace.answer).length, done: true })));
     setPhase((p) => (p === 'running' ? 'done' : p));
     setOpen(false);
+    setMinimized(false);
   }, []);
 
   const skip = useCallback(() => {
@@ -179,7 +177,8 @@ export default function Copilot() {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (open) closeDialog();
+        if (open && minimized) setMinimized(false);
+        else if (open) closeDialog();
         else openDialog();
       }
     };
@@ -187,6 +186,7 @@ export default function Copilot() {
       const d = (e as CustomEvent<{ query?: string; match?: MatchResult }>).detail;
       const q = d?.query;
       if (!open) openDialog();
+      else setMinimized(false);
       if (d?.match) {
         // Recruiter analysis -> shown as a chat turn built from the real match result
         import('@/lib/recruiter/value')
@@ -202,54 +202,12 @@ export default function Copilot() {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('copilot:open', onOpen);
     };
-  }, [open, openDialog, closeDialog, submit]);
-
-  // scroll lock, focus in, focus restore
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const t = setTimeout(() => inputRef.current?.focus(), 30);
-    return () => {
-      clearTimeout(t);
-      document.body.style.overflow = prev;
-      returnFocus.current?.focus?.();
-    };
-  }, [open]);
-
-  const onDialogKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      e.stopPropagation();
-      closeDialog();
-      return;
-    }
-    if (e.key !== 'Tab' || !dialogRef.current) return;
-    const els = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.offsetParent !== null);
-    if (!els.length) return;
-    const first = els[0];
-    const last = els[els.length - 1];
-    const a = document.activeElement;
-    if (e.shiftKey && (a === first || !dialogRef.current.contains(a))) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && (a === last || !dialogRef.current.contains(a))) {
-      e.preventDefault();
-      first.focus();
-    }
-  };
+  }, [open, minimized, openDialog, closeDialog, submit]);
 
   const active = turns.find((t) => t.id === activeId) ?? null;
   const trace = active?.trace ?? null;
   const picked = trace?.retrieved.filter((r) => r.picked) ?? [];
   const tokIn = trace ? trace.queryTokens.length + picked.reduce((a, c) => a + c.tokens, 0) : 0;
-  const [wide, setWide] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const f = () => setWide(mq.matches);
-    f();
-    mq.addEventListener('change', f);
-    return () => mq.removeEventListener('change', f);
-  }, []);
   const tokOut = trace ? trace.answerTokens.length : 0;
   const stageN = active ? active.stagesShown : 0;
   const stageTotal = trace?.stages.length ?? 10;
@@ -257,56 +215,52 @@ export default function Copilot() {
 
   return (
     <>
-      <Launcher open={open} onOpen={openDialog} />
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="fixed inset-0 z-50 bg-[#0b0b0c]/80 backdrop-blur-sm lg:p-1"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            onMouseDown={(e) => e.target === e.currentTarget && closeDialog()}
-          >
-            <div
-              ref={dialogRef}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="copilot-title"
-              onKeyDown={onDialogKey}
-              className="flex h-full w-full flex-col overflow-hidden border border-[#26262a] bg-[#131315] text-[#ecebe4] lg:rounded-sm"
-            >
-              <header className="flex items-center gap-3 border-b border-[#26262a] px-3 py-2 font-mono text-[11px] text-[#8d8d93]">
-                <span className="hidden sm:inline">YASHJOSHI(1)</span>
-                <h2 id="copilot-title" className="min-w-0 flex-1 truncate text-center text-[#ecebe4]">
-                  Engineer&apos;s Manual — Copilot
-                </h2>
-                <button
-                  type="button"
-                  onClick={closeDialog}
-                  aria-label="Close copilot (Escape)"
-                  className="min-h-[32px] rounded-sm border border-[#26262a] px-2 hover:border-[#d6ff3f] hover:text-[#ecebe4]"
-                >
-                  esc
-                </button>
-              </header>
-
-              <div className="flex border-b border-[#26262a] font-mono text-[12px] lg:hidden" role="tablist" aria-label="View">
-                {(['chat', 'blueprint'] as const).map((t) => (
-                  <button
-                    key={t}
-                    role="tab"
-                    aria-selected={tab === t}
-                    onClick={() => setTab(t)}
-                    className={`min-h-[44px] flex-1 capitalize ${tab === t ? 'border-b-2 border-[#d6ff3f] text-[#ecebe4]' : 'text-[#8d8d93]'}`}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
+      <Launcher open={open && !minimized} onOpen={() => (open ? setMinimized(false) : openDialog())} />
+      <WindowFrame
+        open={open}
+        titleId="copilot-title"
+        title="Copilot"
+        subtitle="Engineer's Manual"
+        onClose={closeDialog}
+        defaultSize={{ w: 1180, h: 660 }}
+        minSize={{ w: 560, h: 420 }}
+        maxFrac={{ w: 0.92, h: 0.84 }}
+        storageKey="copilot"
+        landscape
+        minimized={minimized}
+        onMinimizedChange={setMinimized}
+        status={phase === 'running' ? 'answering…' : null}
+        dockIndex={0}
+        autoFocusSelector="input"
+        footerHint={
+          <>
+            <span>YASHJOSHI(1) · retrieval over résumé &amp; case studies</span>
+            <span>Esc close · drag title to move · double-click to maximize</span>
+          </>
+        }
+      >
+        {(ctx) => {
+          const wide = !ctx.mobile && ctx.width >= 900;
+          return (
+            <>
+              {!wide && (
+                <div className="flex border-b border-white/10 font-mono text-[12px]" role="tablist" aria-label="View">
+                  {(['chat', 'blueprint'] as const).map((t) => (
+                    <button
+                      key={t}
+                      role="tab"
+                      aria-selected={tab === t}
+                      onClick={() => setTab(t)}
+                      className={`min-h-[44px] flex-1 capitalize ${tab === t ? 'border-b-2 border-[#d6ff3f] text-[#ecebe4]' : 'text-[#a4a4aa]'}`}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              )}
 
               <div className="flex min-h-0 flex-1">
-                <div className={`${tab === 'chat' ? 'flex' : 'hidden'} min-h-0 w-full flex-col lg:flex lg:w-[42%] lg:border-r lg:border-[#26262a]`}>
+                <div className={`${wide || tab === 'chat' ? 'flex' : 'hidden'} min-h-0 flex-col ${wide ? 'w-[42%] border-r border-white/10' : 'w-full'}`}>
                   <ChatPane
                     turns={turns}
                     activeId={activeId}
@@ -320,43 +274,48 @@ export default function Copilot() {
                     }}
                   />
                 </div>
-                <div className={`${tab === 'blueprint' ? 'flex' : 'hidden'} min-h-0 w-full flex-col lg:flex lg:w-[58%]`}>
-                  <div className="hidden border-b border-[#26262a] px-4 py-2 font-mono text-[11px] lg:block">
-                    <div className="mb-1.5 uppercase tracking-wider text-[#8d8d93]">
-                      BLUEPRINT <span className="text-[#d6ff3f]">·</span> live trace
-                    </div>
-                    <div className="flex flex-wrap gap-x-4 gap-y-1">
-                      <Metric k="tok in" v={trace ? String(tokIn) : '—'} />
-                      <Metric k="tok out" v={trace ? String(tokOut) : '—'} />
-                      <Metric k="chunks" v={trace ? String(trace.chunksTotal) : '—'} />
-                      <Metric k="top-k" v={trace ? String(trace.retrieved.length) : '—'} />
-                      <Metric k="grounded" v={trace ? (trace.grounded ? 'yes' : 'no') : '—'} />
-                      <Metric k="total" v={trace ? `${trace.totalMs.toFixed(0)}ms` : '—'} />
-                      <Metric k="stage" v={`${stageN}/${stageTotal}`} />
-                    </div>
-                  </div>
-                  <div className="hidden min-h-0 flex-1 overflow-auto lg:block">
-                    {wide && <Blueprint trace={trace} phase={bpPhase} />}
-                    {wide && <Inspector trace={trace} llm={llm} />}
-                  </div>
-                  <div className="min-h-0 flex-1 overflow-y-auto lg:hidden">
-                    <MobileManual trace={trace} stagesShown={stageN} running={phase === 'running'} />
-                    <Inspector trace={trace} llm={llm} />
-                    <section className="border-t border-[#26262a] py-3 font-mono text-[12px]" aria-label="Full blueprint diagram">
-                      <h3 className="px-4 pb-2 text-[10px] font-normal uppercase tracking-widest text-[#8d8d93]">Full blueprint diagram · swipe sideways →</h3>
-                      <div className="overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:thin]" tabIndex={0} aria-label="Scrollable blueprint diagram">
-                        <div className="pointer-events-none min-w-[1000px]">
-                          {!wide && <Blueprint trace={trace} phase={bpPhase} />}
+                <div className={`${wide || tab === 'blueprint' ? 'flex' : 'hidden'} min-h-0 flex-col ${wide ? 'w-[58%]' : 'w-full'}`}>
+                  {wide ? (
+                    <>
+                      <div className="border-b border-white/10 px-4 py-2 font-mono text-[11px]">
+                        <div className="mb-1.5 uppercase tracking-wider text-[#a4a4aa]">
+                          BLUEPRINT <span className="text-[#d6ff3f]">·</span> live trace
+                        </div>
+                        <div className="flex flex-wrap gap-x-4 gap-y-1">
+                          <Metric k="tok in" v={trace ? String(tokIn) : '—'} />
+                          <Metric k="tok out" v={trace ? String(tokOut) : '—'} />
+                          <Metric k="chunks" v={trace ? String(trace.chunksTotal) : '—'} />
+                          <Metric k="top-k" v={trace ? String(trace.retrieved.length) : '—'} />
+                          <Metric k="grounded" v={trace ? (trace.grounded ? 'yes' : 'no') : '—'} />
+                          <Metric k="total" v={trace ? `${trace.totalMs.toFixed(0)}ms` : '—'} />
+                          <Metric k="stage" v={`${stageN}/${stageTotal}`} />
                         </div>
                       </div>
-                    </section>
-                  </div>
+                      <div className="min-h-0 flex-1 overflow-auto">
+                        <Blueprint trace={trace} phase={bpPhase} />
+                        <Inspector trace={trace} llm={llm} />
+                      </div>
+                    </>
+                  ) : (
+                    <div className="min-h-0 flex-1 overflow-y-auto">
+                      <MobileManual trace={trace} stagesShown={stageN} running={phase === 'running'} />
+                      <Inspector trace={trace} llm={llm} />
+                      <section className="border-t border-white/10 py-3 font-mono text-[12px]" aria-label="Full blueprint diagram">
+                        <h3 className="px-4 pb-2 text-[10px] font-normal uppercase tracking-widest text-[#a4a4aa]">Full blueprint diagram · swipe sideways →</h3>
+                        <div className="overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:thin]" tabIndex={0} aria-label="Scrollable blueprint diagram">
+                          <div className="pointer-events-none min-w-[1000px]">
+                            <Blueprint trace={trace} phase={bpPhase} />
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </>
+          );
+        }}
+      </WindowFrame>
     </>
   );
 }

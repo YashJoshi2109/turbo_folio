@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-11T04:35:07.505Z",
+  "generatedAt": "2026-12-11T06:03:51.314Z",
   "n": 33,
   "note": "Engine was tuned against this same 33-question set, so treat gains as optimistic.",
   "configs": [
     {
       "id": "baseline",
       "label": "BM25 only",
-      "hits": 27,
+      "hits": 26,
       "total": 33,
-      "accuracy": 81.8
+      "accuracy": 78.8
     },
     {
       "id": "vector-rrf",

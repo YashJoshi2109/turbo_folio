@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { SectionHead } from './Reveal';
 import Rail from './Rail';
 import Cover from './Cover';
@@ -45,6 +45,45 @@ export default function Projects() {
     const t = window.setInterval(() => setActive((a) => (a + 1) % N), 4200);
     return () => window.clearInterval(t);
   }, [reduce, visible, hold]);
+
+  const showcase = useRef<HTMLDivElement>(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const ry = useSpring(mx, { stiffness: 120, damping: 18 });
+  const rx = useSpring(my, { stiffness: 120, damping: 18 });
+  const onMove = (e: React.PointerEvent) => {
+    if (reduce || e.pointerType === 'touch') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set(((e.clientX - r.left) / r.width - 0.5) * 16);
+    my.set(-((e.clientY - r.top) / r.height - 0.5) * 10);
+  };
+  const onLeave = () => { mx.set(0); my.set(0); };
+
+  // Mouse wheel / trackpad over the showcase moves the cards; at the first/last card the page scrolls on.
+  const wheelState = useRef({ acc: 0, lock: 0 });
+  const activeRef = useRef(0);
+  activeRef.current = active;
+  useEffect(() => {
+    const el = showcase.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const a = activeRef.current;
+      if ((d < 0 && a === 0) || (d > 0 && a === N - 1)) return; // let the page scroll past the ends
+      e.preventDefault();
+      const w = wheelState.current;
+      const now = performance.now();
+      if (now < w.lock) return;
+      w.acc += d;
+      if (Math.abs(w.acc) > 70) {
+        setActive((cur) => Math.max(0, Math.min(N - 1, cur + (w.acc > 0 ? 1 : -1))));
+        w.acc = 0;
+        w.lock = now + 520;
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
 
   const go = (i: number) => setActive(((i % N) + N) % N);
   const p = projects[active];
@@ -118,13 +157,14 @@ export default function Projects() {
       />
 
       <div
+        ref={showcase}
         data-active-project={p.slug}
         tabIndex={0}
         role="group"
         aria-roledescription="carousel"
         aria-label="Selected projects. Use left and right arrow keys to change project."
         onKeyDown={onKey}
-        className="relative hidden min-h-[80vh] gap-8 overflow-hidden rounded-3xl border border-line bg-panel p-6 grid-cols-[minmax(0,1fr)] md:p-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_9rem]"
+        className="relative hidden min-h-[560px] gap-8 lg:min-h-[600px] overflow-hidden rounded-3xl border border-line bg-panel p-6 grid-cols-[minmax(0,1fr)] md:p-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_9rem]"
       >
         <div aria-live="polite" className="sr-only">Project {active + 1} of {N}: {p.title}</div>
 
@@ -174,12 +214,14 @@ export default function Projects() {
             className="relative flex-1 touch-pan-y select-none"
             style={{ perspective: small ? 900 : 1600, minHeight: small ? 260 : 420 }}
             onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerLeave={onLeave}
             onPointerUp={onUp}
             onPointerCancel={() => (start.current = null)}
             onClickCapture={(e) => { if (dragged.current) { e.preventDefault(); e.stopPropagation(); dragged.current = false; } }}
           >
             <div className="absolute inset-0 flex items-start justify-center pt-2 lg:items-center lg:pt-0" style={{ transformStyle: 'preserve-3d' }}>
-              <div className="relative w-[88%] max-w-[560px]" style={{ transformStyle: 'preserve-3d' }}>
+              <motion.div className="relative w-[88%] max-w-[560px]" style={{ transformStyle: 'preserve-3d', rotateX: rx, rotateY: ry }}>
                 <div className="invisible" aria-hidden><Cover project={projects[0]} /></div>
                 {projects.map((pr, i) => {
                   const d = i - active;
@@ -217,7 +259,7 @@ export default function Projects() {
                     </motion.div>
                   );
                 })}
-              </div>
+              </motion.div>
             </div>
           </div>
 
