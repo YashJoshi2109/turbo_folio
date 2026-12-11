@@ -217,3 +217,8 @@ dist/
 backend/.fastf1_cache/
 *.ff1pkl
 *.sqlite
+tsconfig.tsbuildinfo
+
+# local env (never commit secrets)
+.env.local
+.env*.local

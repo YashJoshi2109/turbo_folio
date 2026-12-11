@@ -1,47 +1,30 @@
 import { ReactNode } from 'react';
 import { Metadata } from 'next';
+import { Archivo, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
+const display = Archivo({ subsets: ['latin'], weight: ['800', '900'], variable: '--font-display' });
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
+
+const title = 'Yash Joshi | Data Scientist & ML Engineer';
+const description =
+  'Data Scientist and ML Engineer with 6+ years shipping production ML for banks, quantitative research and retail wireless: GenAI agents, causal forecasting and MLOps on Snowflake, Databricks and AWS.';
+
 export const metadata: Metadata = {
-  title: 'Yash Joshi | Data Scientist | ML Engineer',
-  description: 'A curious innovator who turns complex data ecosystems into actionable intelligence that powers real-world decisions.',
-  keywords: 'Data Science, ML Engineer, Kaggle, Researcher, Portfolio, Yash Joshi, Data Scientist, Machine Learning Engineer , Data Analyst, UT Arlington, Texas, USA',
+  title,
+  description,
+  keywords:
+    'Yash Joshi, Data Scientist, ML Engineer, GenAI, LLM, Snowflake Cortex, Databricks, MLOps, Causal Inference, Dallas Texas',
   metadataBase: new URL('https://port-folio-amber-phi.vercel.app'),
-  icons: {
-    icon: [
-      { url: '/favicon.png', type: 'image/png' },
-    ],
-    apple: '/favicon.png',
-  },
-  openGraph: {
-    title: 'Yash Joshi | Data Scientist | ML Engineer',
-    description:
-      'A curious innovator who turns complex data ecosystems into actionable intelligence that powers real-world decisions.',
-    url: 'https://port-folio-amber-phi.vercel.app',
-    siteName: 'Yash Joshi',
-    locale: 'en_US',
-    type: 'website',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Yash Joshi – Portfolio',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Yash Joshi | Data Scientist | ML Engineer',
-    description:
-      'A curious innovator who turns complex data ecosystems into actionable intelligence that powers real-world decisions.',
-    images: ['/og-image.jpg'],
-  },
+  icons: { icon: [{ url: '/favicon.png', type: 'image/png' }], apple: '/favicon.png' },
+  openGraph: { title, description, url: 'https://port-folio-amber-phi.vercel.app', siteName: 'Yash Joshi', locale: 'en_US', type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

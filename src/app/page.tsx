@@ -1,38 +1,33 @@
-'use client';
-
-import { Suspense } from 'react';
-import dynamic from 'next/dynamic';
-
-// Lazy load heavy 3D components
-const Hero = dynamic(() => import('@/components/Hero'), { ssr: false });
-const About = dynamic(() => import('@/components/About'));
-const Skills = dynamic(() => import('@/components/Skills'), { ssr: false });
-const Projects = dynamic(() => import('@/components/Projects'));
-const Research = dynamic(() => import('@/components/Research'));
-const Timeline = dynamic(() => import('@/components/Timeline'));
-const Contact = dynamic(() => import('@/components/Contact'));
-const Navbar = dynamic(() => import('@/components/Navbar'));
-const Footer = dynamic(() => import('@/components/Footer'));
-const LoadingScreen = dynamic(() => import('@/components/LoadingScreen'));
+import Navbar from '@/components/Navbar';
+import Hero from '@/components/Hero';
+import About from '@/components/About';
+import Experience from '@/components/Experience';
+import Projects from '@/components/Projects';
+import Lab from '@/components/Lab';
+import Skills from '@/components/Skills';
+import Contact from '@/components/Contact';
+import BuildTour from '@/components/BuildTour';
+import Footer from '@/components/Footer';
+import Copilot from '@/components/copilot/Copilot';
+import RecruiterMatch from '@/components/recruiter/RecruiterMatch';
 
 export default function Home() {
   return (
     <>
-      <LoadingScreen />
+      <BuildTour />
       <Navbar />
-      <main className="relative overflow-x-hidden">
-        {/* Hero handles its own Suspense for the heavy 3D scene so that text can appear immediately */}
+      <main id="main" className="overflow-x-clip">
         <Hero />
         <About />
-        <Suspense fallback={<div className="min-h-screen bg-cyber-dark" />}> 
-          <Skills />
-        </Suspense>
+        <Experience />
         <Projects />
-        <Research />
-        <Timeline />
+        <Lab />
+        <Skills />
         <Contact />
       </main>
       <Footer />
+      <Copilot />
+      <RecruiterMatch />
     </>
   );
 }

@@ -1,32 +1,15 @@
-'use client';
-
-import { FiHeart } from 'react-icons/fi';
-import { motion } from 'framer-motion';
+import TourButton from './TourButton';
+import { profile } from '@/lib/content';
 
 export default function Footer() {
   return (
-    <footer className="bg-cyber-black py-8 px-4 border-t border-cyber-blue/20">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <p className="text-gray-400 flex items-center justify-center gap-2">
-            Made with <FiHeart className="text-cyber-pink animate-pulse" /> by{' '}
-            <span className="text-cyber-blue font-semibold" onClick={() => window.open('https://www.linkedin.com/in/yash-joshi21/', '_blank')}>Yash Joshi</span>
-          </p>
-          <p className="text-gray-500 text-sm mt-2">
-            Yash Joshi© 2025 All rights reserved.
-          </p>
-        </motion.div>
+    <footer className="border-t border-line">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 font-mono text-[11px] uppercase tracking-widest text-mute md:flex-row md:items-center md:justify-between md:px-8">
+        <p>© {new Date().getFullYear()} {profile.name} · {profile.role} · {profile.location}</p>
+        <p>
+          <TourButton className="hover:text-acid">Replay build tour</TourButton> · <a href="/build-film" className="hover:text-acid">Build film</a> · <a href="/build-trace" className="hover:text-acid">Agent run</a> · <a href="#home" className="text-paper hover:text-acid">Back to top ↑</a>
+        </p>
       </div>
     </footer>
   );
 }
-
-
-
-

@@ -1,36 +1,28 @@
 import type { Config } from 'tailwindcss';
 
-const tailwindConfig: Config = {
+const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        'cyber-black': '#0a0a0a',
-        'cyber-dark': '#1c1c1e',
-        'cyber-purple': '#9b59b6',
-        'cyber-pink': '#ff6b81',
-        'cyber-blue': '#3498db',
-        'cyber-green': '#2ecc71',
-        'cyber-yellow': '#f1c40f',
+        ink: '#0b0b0c',
+        panel: '#131315',
+        line: '#26262a',
+        paper: '#ecebe4',
+        mute: '#8d8d93',
+        acid: '#d6ff3f',
       },
-      animation: {
-        float: 'float 3s ease-in-out infinite',
-        glow: 'glow 1.5s ease-in-out infinite',
+      fontFamily: {
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translatey(0)' },
-          '50%': { transform: 'translatey(-10px)' },
-        },
-        glow: {
-          '0%': { textShadow: '0 0 5px #ffffff, 0 0 10px #ffffff' },
-          '50%': { textShadow: '0 0 20px #ff6b81, 0 0 30px #ff6b81' },
-          '100%': { textShadow: '0 0 5px #ffffff, 0 0 10px #ffffff' },
-        },
+        marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
       },
+      animation: { marquee: 'marquee 38s linear infinite' },
     },
   },
   plugins: [],
 };
-
-export default tailwindConfig;
+export default config;
