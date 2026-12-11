@@ -94,7 +94,7 @@ type Props = {
   turns: Turn[];
   activeId: number | null;
   running: boolean;
-  inputRef: RefObject<HTMLInputElement>;
+  inputRef: RefObject<HTMLInputElement | null>;
   onSubmit: (q: string) => void;
   onSkip: () => void;
   onShowTrace: (id: number) => void;

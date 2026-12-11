@@ -161,7 +161,7 @@ export const publications = [
 
 export const skills = [
   { group: 'Modeling & causal', items: ['Causal inference', 'Demand forecasting', 'SARIMAX', 'XGBoost', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'A/B testing'] },
-  { group: 'GenAI & NLP', items: ['Agentic workflows', 'Text2SQL', 'Snowflake Cortex AI', 'Databricks LLMs', 'RAG', 'QLoRA/PEFT', 'FinBERT', 'LLM-as-judge'] },
+  { group: 'GenAI & NLP', items: ['Agentic workflows', 'Text2SQL', 'Snowflake Cortex AI', 'Databricks LLMs', 'LLM APIs (Anthropic Claude, OpenAI, Azure OpenAI)', 'RAG', 'QLoRA/PEFT', 'FinBERT', 'LLM-as-judge'] },
   { group: 'Data platforms', items: ['Snowflake', 'Databricks', 'PySpark', 'Hive', 'ETL/ELT', 'Bloomberg feeds'] },
   { group: 'MLOps & cloud', items: ['MLflow', 'Docker', 'Kubernetes', 'Airflow', 'Jenkins', 'AWS', 'GCP', 'Azure'] },
   { group: 'BI & languages', items: ['Python', 'SQL', 'R', 'SAS', 'Tableau', 'Power BI', 'QlikView', 'Git'] },

@@ -15,8 +15,9 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = getProject(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = getProject(slug);
   if (!p) return {};
   const title = `${p.title} | Yash Joshi`;
   return {
@@ -53,8 +54,9 @@ function Links({ p }: { p: { demo?: string; github?: string; paper?: string } })
   );
 }
 
-export default function CaseStudy({ params }: { params: { slug: string } }) {
-  const idx = projects.findIndex((p) => p.slug === params.slug);
+export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const idx = projects.findIndex((p) => p.slug === slug);
   if (idx < 0) notFound();
   const p = projects[idx];
   const total = projects.length;
