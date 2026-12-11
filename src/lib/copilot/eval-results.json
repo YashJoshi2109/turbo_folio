@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-11T03:49:12.517Z",
+  "n": 33,
+  "note": "Engine was tuned against this same 33-question set, so treat gains as optimistic.",
+  "configs": [
+    {
+      "id": "baseline",
+      "label": "BM25 only",
+      "hits": 27,
+      "total": 33,
+      "accuracy": 81.8
+    },
+    {
+      "id": "vector-rrf",
+      "label": "+ vector + RRF",
+      "hits": 25,
+      "total": 33,
+      "accuracy": 75.8
+    },
+    {
+      "id": "rerank",
+      "label": "+ rerank (boosts + MMR)",
+      "hits": 31,
+      "total": 33,
+      "accuracy": 93.9
+    },
+    {
+      "id": "decompose",
+      "label": "+ decomposer",
+      "hits": 33,
+      "total": 33,
+      "accuracy": 100
+    },
+    {
+      "id": "reflect",
+      "label": "+ critic loop (full)",
+      "hits": 33,
+      "total": 33,
+      "accuracy": 100
+    }
+  ]
+}
